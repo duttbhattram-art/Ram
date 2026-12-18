@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexTrade & Play</title>
+  <title>ApexTrade & Play | Crash & Car Racing</title>
   <style>
     :root {
       --bg-main: #0b0e14;
@@ -14,246 +14,426 @@
       --text-main: #f0f4f8;
       --text-muted: #8b9bb4;
       --accent-green: #00e676;
-      --accent-green-dark: #00a152;
+      --accent-green-dark: #00b85c;
       --accent-red: #ff3d57;
       --accent-blue: #2979ff;
       --accent-gold: #ffc400;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
     .hidden { display: none !important; }
 
-    /* Toast */
-    #toastContainer { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
-    .toast { background: var(--bg-card); border-left: 4px solid var(--accent-green); padding: 12px 16px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.4); font-size: .9rem; }
+    /* ---------- TOAST NOTIFICATIONS ---------- */
+    #toastContainer {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-green);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
     .toast.error { border-left-color: var(--accent-red); }
+    .toast.info { border-left-color: var(--accent-blue); }
+        /* ---------- AUTH PAGE (LOGIN / REGISTER) ---------- */
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #1a2639 0%, #0b0e14 60%);
+    }
+    .auth-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .auth-logo { text-align: center; font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
+    .auth-logo span { color: var(--accent-green); }
+    .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-input);
+      border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--border);
+    }
+    .auth-tab {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .auth-tab.active { background: var(--bg-card); color: var(--text-main); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+    .form-control {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; outline: none;
+    }
+    .form-control:focus { border-color: var(--accent-green); }
+    .btn-primary {
+      width: 100%; background: var(--accent-green); color: #000; border: none;
+      padding: 13px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .btn-primary:hover { background: #33eb91; }
+    .auth-error { color: var(--accent-red); font-size: 0.85rem; margin-bottom: 12px; text-align: center; min-height: 18px; }
 
-    /* Auth */
-    #authScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { width: 100%; max-width: 420px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
-    .auth-tab { padding: 10px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .auth-tab.active { background: var(--accent-green); color: #05110a; border-color: var(--accent-green); }
-
-    /* Layout */
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; background: var(--bg-panel); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .brand { font-size: 1.2rem; font-weight: 800; color: var(--accent-green); }
-    .nav-links, .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .btn { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); cursor: pointer; font-weight: 600; }
-    .btn:hover { filter: brightness(1.08); }
-    .btn-primary { background: var(--accent-green); color: #05110a; border-color: var(--accent-green); }
-    .btn-danger { background: rgba(255,61,87,.15); color: #ff8a9b; border-color: var(--accent-red); }
-    .btn-sm { padding: 7px 11px; font-size: .85rem; }
-    .pill { background: var(--bg-input); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; font-size: .88rem; color: var(--accent-gold); font-weight: 700; }
-
-    main { max-width: 1120px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    label { font-size: .85rem; color: var(--text-muted); }
-    input, select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); }
-
-    /* Crash Canvas */
-    .canvas-wrap { position: relative; background: #070a0f; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; height: 280px; }
+    /* ---------- HEADER & NAVIGATION ---------- */
+    header {
+      background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--accent-green); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s;
+    }
+    .nav-btn:hover { color: var(--text-main); background: var(--bg-card); }
+    .nav-btn.active { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.3); }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .balance-pill {
+      background: var(--bg-input); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    }
+    .balance-pill span { color: var(--accent-green); font-size: 1.05rem; }
+    .btn-small {
+      background: var(--accent-blue); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+    }
+        /* ---------- PAGES & CRASH ---------- */
+    .page-view { flex: 1; padding: 20px 24px; max-width: 1500px; width: 100%; margin: 0 auto; }
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .history-bar {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; align-items: center; margin-bottom: 16px;
+    }
+    .pill { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+    .pill-low { background: rgba(255, 61, 87, 0.15); color: #ff6b81; }
+    .pill-mid { background: rgba(41, 121, 255, 0.15); color: #5c9eff; }
+    .pill-high { background: rgba(0, 230, 118, 0.15); color: #00e676; }
+    .crash-grid { display: grid; grid-template-columns: 300px 1fr 270px; gap: 16px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .btn-quick { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 6px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-quick:hover { color: #fff; background: var(--bg-card); }
+    .btn-action { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-top: 12px; }
+    .btn-bet { background: var(--accent-green); color: #000; }
+    .btn-cashout { background: var(--accent-gold); color: #000; }
+    .btn-wait { background: #2c3545; color: var(--text-muted); cursor: not-allowed; }
+    .canvas-box { position: relative; padding: 0; overflow: hidden; min-height: 430px; background: radial-gradient(circle at 50% 85%, #16253b 0%, #0b0e14 100%); }
     canvas { width: 100%; height: 100%; display: block; }
-    .canvas-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
-    .mult-text { font-size: 3rem; font-weight: 900; color: var(--accent-green); text-shadow: 0 0 24px rgba(0,230,118,.35); }
-    .status-text { font-size: .95rem; color: var(--text-muted); margin-top: 4px; }
+    .canvas-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+    .mult-text { font-size: 4.2rem; font-weight: 800; line-height: 1; }
+    .status-text { font-size: 1.1rem; font-weight: 700; margin-top: 8px; letter-spacing: 1px; }
+    .feed-list { display: flex; flex-direction: column; gap: 6px; max-height: 390px; overflow-y: auto; margin-top: 10px; }
+    .feed-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px; background: var(--bg-input); border-radius: 6px; }
+    .feed-row.won { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.3); }
 
-    /* Race */
-    .lanes { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-    .lane { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; position: relative; overflow: hidden; }
-    .car-track { font-size: 1.4rem; transition: transform .08s linear; display: inline-block; }
+    /* ---------- CAR RACING GAME ---------- */
+    .race-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+    .car-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .car-option { background: var(--bg-input); border: 2px solid var(--border); border-radius: 10px; padding: 12px 6px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .car-option.selected { border-color: var(--accent-green); background: rgba(0, 230, 118, 0.1); }
+    .car-option .emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+    .car-option .name { font-size: 0.8rem; font-weight: 700; }
+    .track-container { background: #141922; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+    .lane {
+      background: #222938; height: 64px; border-radius: 10px; position: relative; display: flex; align-items: center;
+      border-left: 6px solid var(--accent-blue); border-right: 10px repeating-linear-gradient(45deg, #fff, #fff 6px, #000 6px, #000 12px); overflow: hidden;
+    }
+    .lane-label { position: absolute; left: 12px; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+    .racer { position: absolute; left: 10px; font-size: 2.3rem; transition: left 0.12s linear; transform: scaleX(-1); z-index: 2; }
+    .race-result { text-align: center; font-size: 1.25rem; font-weight: 800; min-height: 30px; }
 
-    /* Table */
-    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--text-muted); }
+    /* ---------- WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ---------- */
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .method-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .method-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .method-btn.active { border-color: var(--accent-green); color: var(--accent-green); background: rgba(0, 230, 118, 0.08); }
+    .qr-box { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; text-align: center; }
+    .qr-box.show { display: block; }
+    .qr-box img { max-width: 210px; width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; margin: 8px auto; display: block; }
+    .qr-meta { font-size: 0.85rem; color: var(--text-muted); }
+    .qr-meta strong { color: var(--text-main); }
+    .admin-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .admin-row { display: grid; grid-template-columns: 1.3fr 0.8fr auto; gap: 8px; margin-top: 8px; }
+    .tx-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .tx-table th, .tx-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .tx-table th { color: var(--text-muted); font-weight: 600; }
+
+    /* ---------- PROFILE PAGE ---------- */
+    .profile-header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .avatar {
+      width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #000;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-card .label { color: var(--text-muted); font-size: 0.85rem; }
+    .stat-card .value { font-size: 1.6rem; font-weight: 800; margin-top: 6px; }
+
+    @media (max-width: 1024px) {
+      .crash-grid, .race-grid, .wallet-grid { grid-template-columns: 1fr; }
+      .canvas-box { min-height: 320px; order: -1; }
+      .admin-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div id="toastContainer"></div>
+    <div id="toastContainer"></div>
 
-  <!-- AUTH -->
-  <section id="authScreen">
+  <!-- ================= AUTH SCREEN ================= -->
+  <div id="authScreen">
     <div class="auth-card">
-      <h2 style="margin-bottom: 4px;">ApexTrade & Play</h2>
-      <p style="color: var(--text-muted); font-size: .88rem; margin-bottom: 16px;">Firebase Auth + Firestore Wallet & Games</p>
-
+      <div class="auth-logo">🚀 <span>APEX</span>TRADE</div>
+      <div class="auth-sub">Pro Trading & Gaming Platform</div>
       <div class="auth-tabs">
-        <button id="tabLogin" class="auth-tab active" type="button">Login</button>
-        <button id="tabRegister" class="auth-tab" type="button">Register</button>
+        <button class="auth-tab active" id="tabLogin">Login</button>
+        <button class="auth-tab" id="tabRegister">Register</button>
       </div>
+      <div class="auth-error" id="authError"></div>
 
-      <form id="authForm">
+      <form id="loginForm">
         <div class="form-group">
-          <label for="authEmail">Email</label>
-          <input id="authEmail" type="email" required placeholder="you@example.com" />
+          <label>Email Address</label>
+          <input type="text" class="form-control" id="loginEmail" placeholder="Enter your email" required />
         </div>
         <div class="form-group">
-          <label for="authPass">Password</label>
-          <input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters" />
+          <label>Password</label>
+          <input type="password" class="form-control" id="loginPass" placeholder="Enter password" required />
         </div>
-        <button id="authSubmitBtn" class="btn btn-primary" style="width: 100%;" type="submit">Login</button>
+        <button type="submit" class="btn-primary">LOGIN TO ACCOUNT</button>
       </form>
-      <p id="authError" style="color: var(--accent-red); font-size: .85rem; margin-top: 10px; min-height: 20px;"></p>
-    </div>
-  </section>
 
-  <!-- APP -->
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" id="regName" placeholder="e.g. Rajesh Thapa" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" class="form-control" id="regPass" placeholder="Min 4 characters" required />
+        </div>
+        <button type="submit" class="btn-primary">CREATE FREE ACCOUNT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP ================= -->
   <div id="mainApp" class="hidden">
     <header>
-      <div class="brand">ApexTrade & Play</div>
+      <div class="brand">🚀 <span>APEX</span>TRADE</div>
       <nav class="nav-links">
-        <button class="btn btn-sm" data-page="crash">Rocket Crash</button>
-        <button class="btn btn-sm" data-page="race">Turbo Car</button>
-        <button class="btn btn-sm" data-page="wallet">Wallet</button>
+        <button class="nav-btn active" data-page="crash">🚀 Rocket Crash</button>
+        <button class="nav-btn" data-page="racing">🏎️ Car Racing</button>
+        <button class="nav-btn" data-page="wallet">💰 Deposit / Withdraw</button>
+        <button class="nav-btn" data-page="profile">👤 Profile</button>
       </nav>
       <div class="header-right">
-        <span id="userEmailPill" class="pill">-</span>
-        <span id="balancePill" class="pill">NPR 0.00</span>
-        <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+        <div class="balance-pill">Wallet: <span id="headerBalance">NPR 0.00</span></div>
+        <button class="btn-small" onclick="switchPage('wallet')">+ Deposit</button>
       </div>
     </header>
-
-    <main>
-      <!-- ROCKET CRASH -->
-      <section id="page-crash" class="grid-2">
+         <!-- PAGE 1: ROCKET CRASH -->
+    <section id="page-crash" class="page-view">
+      <div class="history-bar" id="historyBar">
+        <span style="color:var(--text-muted);font-size:0.85rem;margin-right:4px;">History:</span>
+      </div>
+      <div class="crash-grid">
         <div class="panel">
-          <h3 style="margin-bottom: 12px;">Rocket Crash</h3>
-          <div class="canvas-wrap">
-            <canvas id="crashCanvas"></canvas>
-            <div class="canvas-overlay">
-              <div id="crashMult" class="mult-text">1.00x</div>
-              <div id="crashStatus" class="status-text">Waiting for next round...</div>
+          <div class="form-group">
+            <label>Bet Amount (NPR)</label>
+            <input type="number" id="betInput" class="form-control" value="50" min="1" />
+            <div class="quick-grid">
+              <button class="btn-quick" onclick="modBet('half')">½</button>
+              <button class="btn-quick" onclick="modBet('double')">2x</button>
+              <button class="btn-quick" onclick="modBet(100)">100</button>
+              <button class="btn-quick" onclick="modBet(500)">500</button>
             </div>
-          </div>
-          <div id="crashHistory" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;"></div>
-        </div>
-
-        <div class="panel">
-          <h3 style="margin-bottom: 12px;">Place Bet</h3>
-          <div class="form-group">
-            <label for="crashBetInput">Bet Amount (NPR)</label>
-            <input id="crashBetInput" type="number" min="10" step="10" value="100" />
-          </div>
-          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-            <button class="btn btn-sm" onclick="setCrashBet(100)">100</button>
-            <button class="btn btn-sm" onclick="setCrashBet(500)">500</button>
-            <button class="btn btn-sm" onclick="setCrashBet(1000)">1000</button>
-          </div>
-          <button id="crashActionBtn" class="btn btn-primary" style="width: 100%;">Place Bet</button>
-        </div>
-      </section>
-
-      <!-- TURBO CAR -->
-      <section id="page-race" class="panel hidden">
-        <h3 style="margin-bottom: 12px;">Turbo Car Race</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="raceCarSelect">Select Car</label>
-            <select id="raceCarSelect">
-              <option value="0">Car #1 — Red Viper (3.2x)</option>
-              <option value="1">Car #2 — Blue Bolt (3.2x)</option>
-              <option value="2">Car #3 — Gold Surge (3.2x)</option>
-            </select>
           </div>
           <div class="form-group">
-            <label for="raceBetInput">Bet Amount (NPR)</label>
-            <input id="raceBetInput" type="number" min="10" step="10" value="100" />
+            <label>Auto Cashout (x)</label>
+            <input type="number" id="autoCashoutInput" class="form-control" placeholder="Off (e.g. 2.00)" step="0.1" min="1.05" />
+          </div>
+          <button id="crashActionBtn" class="btn-action btn-bet">PLACE BET</button>
+          <div style="margin-top:16px;font-size:0.85rem;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;"><span>Active Bet:</span><strong id="statActiveBet" style="color:#fff;">NPR 0.00</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Potential Payout:</span><strong id="statPayout" style="color:var(--accent-green);">NPR 0.00</strong></div>
           </div>
         </div>
-        <button id="raceStartBtn" class="btn btn-primary">Start Race</button>
-
-        <div class="lanes">
-          <div class="lane"><span id="car0" class="car-track">🏎️ Red Viper</span></div>
-          <div class="lane"><span id="car1" class="car-track">🚙 Blue Bolt</span></div>
-          <div class="lane"><span id="car2" class="car-track">🚕 Gold Surge</span></div>
-        </div>
-        <p id="raceResult" style="font-weight: 700; color: var(--accent-gold);"></p>
-      </section>
-
-      <!-- WALLET & ADMIN -->
-      <section id="page-wallet" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
-        <div class="grid-2">
-          <div class="panel">
-            <h3 style="margin-bottom: 8px;">eSewa Deposit Request</h3>
-            <p style="color: var(--text-muted); font-size: .88rem; margin-bottom: 12px;">
-              Send funds to Admin (<strong>duttbhattram@gmail.com</strong>) via eSewa, then log your deposit note below.
-            </p>
-            <div class="form-group">
-              <label for="depositAmt">Amount (NPR)</label>
-              <input id="depositAmt" type="number" min="100" value="500" />
-            </div>
-            <div class="form-group">
-              <label for="depositRef">eSewa Reference / Remarks</label>
-              <input id="depositRef" type="text" placeholder="Txn ID or remarks" />
-            </div>
-            <button id="depositBtn" class="btn btn-primary">Submit Deposit Request</button>
+        <div class="panel canvas-box">
+          <canvas id="gameCanvas"></canvas>
+          <div class="canvas-overlay">
+            <div id="multiplierDisplay" class="mult-text" style="color:var(--accent-blue);">1.00x</div>
+            <div id="statusText" class="status-text" style="color:var(--accent-blue);">Next round in 5.0s</div>
           </div>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--border);">
+            <span>Live Players</span>
+            <span id="playerCount" style="color:var(--accent-green);">0</span>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </div>
+      </div>
+    </section>
 
-          <div id="adminPanel" class="panel hidden" style="border-color: var(--accent-gold);">
-            <h3 style="margin-bottom: 8px; color: var(--accent-gold);">Admin Host Panel</h3>
-            <p style="color: var(--text-muted); font-size: .88rem; margin-bottom: 12px;">
-              Logged in as host <strong>duttbhattram@gmail.com</strong>. Send/credit NPR balance to any registered user email.
-            </p>
-            <div class="form-group">
-              <label for="adminTargetEmail">Recipient User Email</label>
-              <input id="adminTargetEmail" type="email" placeholder="player@example.com" />
+    <!-- PAGE 2: CAR RACING GAME -->
+    <section id="page-racing" class="page-view hidden">
+      <div class="race-grid">
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">🏎️ Turbo Car Racing</h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Pick your car and place a bet. Win <strong>2.5x</strong> your bet if your car finishes 1st!</p>
+          <div class="form-group">
+            <label>Select Your Car</label>
+            <div class="car-select-grid">
+              <div class="car-option selected" data-car="0" onclick="selectCar(0)"><span class="emoji">🏎️</span><span class="name">Red Nitro</span></div>
+              <div class="car-option" data-car="1" onclick="selectCar(1)"><span class="emoji">🚓</span><span class="name">Blue Apex</span></div>
+              <div class="car-option" data-car="2" onclick="selectCar(2)"><span class="emoji">🚕</span><span class="name">Gold Fury</span></div>
             </div>
-            <div class="form-group">
-              <label for="adminAmount">Amount to Send (NPR)</label>
-              <input id="adminAmount" type="number" min="1" step="1" placeholder="500" />
+          </div>
+          <div class="form-group" style="margin-top:14px;">
+            <label>Bet Amount (NPR)</label>
+            <input type="number" id="raceBetInput" class="form-control" value="50" min="1" />
+          </div>
+          <button id="startRaceBtn" class="btn-primary" onclick="startRace()">🏁 START RACE (Win 2.5x)</button>
+        </div>
+        <div class="track-container">
+          <div class="race-result" id="raceResult">Choose a car and click Start Race!</div>
+          <div class="lane"><span class="lane-label">Lane 1 — Red Nitro</span><div class="racer" id="car0">🏎️</div></div>
+          <div class="lane"><span class="lane-label">Lane 2 — Blue Apex</span><div class="racer" id="car1">🚓</div></div>
+          <div class="lane"><span class="lane-label">Lane 3 — Gold Fury</span><div class="racer" id="car2">🚕</div></div>
+        </div>
+      </div>
+    </section>
+        <!-- PAGE 3: DEPOSIT / WITHDRAW -->
+    <section id="page-wallet" class="page-view hidden">
+      <div class="wallet-grid">
+        <div class="panel">
+          <h3 style="margin-bottom:14px;">💳 Wallet Transactions</h3>
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tabDeposit" onclick="switchWalletTab('deposit')">Deposit</button>
+            <button class="auth-tab" id="tabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw</button>
+          </div>
+          <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">Payment Method</label>
+          <div class="method-pills">
+            <button class="method-btn active" onclick="selectMethod(this, 'eSewa')">eSewa</button>
+            <button class="method-btn" onclick="selectMethod(this, 'Khalti')">Khalti</button>
+            <button class="method-btn" onclick="selectMethod(this, 'IME Pay')">IME Pay</button>
+            <button class="method-btn" onclick="selectMethod(this, 'Bank')">Bank</button>
+          </div>
+          <div id="esewaQrBox" class="qr-box">
+            <div class="qr-meta">Scan to Deposit via eSewa — <strong>Kapil B.k.</strong> (<code>9747904676</code>)</div>
+            <img id="esewaQrImg" src="" alt="eSewa QR Code — Kapil B.k. 9747904676" />
+            <div class="qr-meta">Pay at least <strong>NPR 500</strong> and enter your sender ID/number below</div>
+          </div>
+          <div class="form-group">
+            <label id="walletAccountLabel">eSewa ID / Phone Number</label>
+            <input type="text" class="form-control" id="walletAccount" placeholder="e.g. 98XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label id="walletAmountLabel">Amount (NPR) — Min. NPR 500</label>
+            <input type="number" class="form-control" id="walletAmount" value="500" min="500" />
+          </div>
+          <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">CONFIRM DEPOSIT</button>
+
+          <!-- Admin-Only Manual Balance Top-Up -->
+          <div id="adminTopupBox" class="admin-box hidden">
+            <h4 style="margin-bottom:4px;">🛠️ Admin Manual Balance Top-Up</h4>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>duttbhattram@gmail.com</strong> can add balance to any registered user.</p>
+            <div class="admin-row">
+              <input type="email" id="topupEmail" class="form-control" placeholder="User email (e.g. user@mail.com)" />
+              <input type="number" id="topupAmount" class="form-control" placeholder="Amount" min="1" />
+              <button class="btn-small" style="padding:0 16px;" onclick="manualTopupUser()">Add Balance</button>
             </div>
-            <button id="adminSendBtn" class="btn btn-primary">Send Balance to User</button>
-            <p id="adminStatus" style="margin-top: 10px; font-size: .88rem; color: var(--accent-green);"></p>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="margin-bottom: 12px;">Transaction History</h3>
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Amount</th>
-                  <th>Note</th>
-                </tr>
-              </thead>
-              <tbody id="txTableBody"></tbody>
+          <h3 style="margin-bottom:10px;">📜 Transaction History</h3>
+          <div style="overflow-x:auto;">
+            <table class="tx-table">
+              <thead><tr><th>Type</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="txHistoryBody">
+                <tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- PAGE 4: PROFILE -->
+    <section id="page-profile" class="page-view hidden">
+      <div class="panel">
+        <div class="profile-header">
+          <div class="avatar" id="profAvatar">U</div>
+          <div>
+            <h2 id="profName">Player Name</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;" id="profEmail">email@example.com</p>
+            <span style="display:inline-block;margin-top:6px;background:rgba(0,230,118,0.15);color:var(--accent-green);padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;">✔ VERIFIED PRO TRADER</span>
+          </div>
+          <div style="margin-left:auto;">
+            <button class="btn-small" style="background:var(--accent-red);" onclick="logout()">Logout</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Current Balance</div><div class="value" id="profBalance" style="color:var(--accent-green);">NPR 0.00</div></div>
+          <div class="stat-card"><div class="label">Total Games Played</div><div class="value" id="profGames">0</div></div>
+          <div class="stat-card"><div class="label">Total Wins</div><div class="value" id="profWins" style="color:var(--accent-gold);">0</div></div>
+          <div class="stat-card"><div class="label">User ID</div><div class="value" id="profId" style="font-size:1.2rem;color:var(--text-muted);">#APX-001</div></div>
+        </div>
+        <h3 style="margin-bottom:10px;">Update Profile Details</h3>
+        <div style="max-width:400px;display:flex;gap:10px;">
+          <input type="text" id="updateNameInput" class="form-control" placeholder="New Display Name" />
+          <button class="btn-small" onclick="updateProfileName()">Save</button>
+        </div>
+      </div>
+    </section>
   </div>
+    <!-- Firebase JS SDK v9 (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      collection,
-      query,
-      where,
-      getDocs,
-      arrayUnion,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <script>
+    const MIN_DEPOSIT = 500;
+    const ESEWA_QR_SRC = '342.jpg';
+    const ADMIN_EMAIL = 'duttbhattram@gmail.com';
 
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
     const firebaseConfig = {
       apiKey: "AIzaSyAix3TMiHCDkhraDZWAGlGooi6oJi0Zv0Q",
       authDomain: "apex-trader-40ba8.firebaseapp.com",
@@ -264,338 +444,563 @@
       measurementId: "G-J5S30TRZKH"
     };
 
-    const ADMIN_EMAIL = "duttbhattram@gmail.com";
+    let firebaseApp = null;
+    let firebaseAuth = null;
+    let firebaseDB = null;
+    let firebaseReady = false;
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    function initFirebaseBridge() {
+      try {
+        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+          firebaseApp = firebase.initializeApp(firebaseConfig);
+          firebaseAuth = firebase.auth();
+          firebaseDB = firebase.firestore();
+          firebaseReady = true;
+        } else if (typeof firebase !== 'undefined' && firebase.apps.length) {
+          firebaseApp = firebase.app();
+          firebaseAuth = firebase.auth();
+          firebaseDB = firebase.firestore();
+          firebaseReady = true;
+        }
+      } catch (err) {
+        console.warn('Firebase init fallback to localStorage:', err);
+        firebaseReady = false;
+      }
+    }
+    initFirebaseBridge();
 
-    let currentUser = null;
-    let userProfile = { email: "", balance: 0, transactions: [] };
-    let authMode = "login";
-
-    function toast(msg, isError = false) {
-      const el = document.createElement("div");
-      el.className = "toast" + (isError ? " error" : "");
-      el.textContent = msg;
-      document.getElementById("toastContainer").appendChild(el);
-      setTimeout(() => el.remove(), 3500);
+    function syncUserToFirestore(userObj) {
+      if (!firebaseReady || !firebaseDB || !userObj || !userObj.email) return;
+      const docId = encodeURIComponent(userObj.email.trim().toLowerCase());
+      firebaseDB.collection('apex_users').doc(docId).set({
+        id: userObj.id,
+        name: userObj.name,
+        email: userObj.email.trim().toLowerCase(),
+        balance: Number(userObj.balance || 0),
+        gamesPlayed: Number(userObj.gamesPlayed || 0),
+        wins: Number(userObj.wins || 0),
+        transactions: Array.isArray(userObj.transactions) ? userObj.transactions.slice(0, 25) : [],
+        updatedAt: new Date().toISOString()
+      }, { merge: true }).catch(() => {});
+    }
+        function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast ${type}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3500);
     }
 
-    function fmtNPR(n) {
-      return "NPR " + Number(n || 0).toFixed(2);
+    function fmtNPR(num) {
+      return `NPR ${Number(num || 0).toFixed(2)}`;
     }
 
-    function isHostAdmin() {
-      return (currentUser?.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    function isAdminUser(user = currentUser) {
+      return Boolean(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
     }
 
-    // Navigation
-    document.querySelectorAll("[data-page]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const page = btn.dataset.page;
-        ["crash", "race", "wallet"].forEach((p) => {
-          document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
-        });
-      });
-    });
+    function updateAdminUI() {
+      const adminBox = document.getElementById('adminTopupBox');
+      if (!adminBox) return;
+      adminBox.classList.toggle('hidden', !isAdminUser());
+    }
 
-    // Auth UI
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-    const authError = document.getElementById("authError");
+    /* ================= USER & AUTH SYSTEM ================= */
+    let currentUser = JSON.parse(localStorage.getItem('apex_current_user')) || null;
+    let usersDB = JSON.parse(localStorage.getItem('apex_users_db')) || [];
+
+    function syncDB() {
+      localStorage.setItem('apex_users_db', JSON.stringify(usersDB));
+      if (currentUser) {
+        const fresh = usersDB.find(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+        if (fresh) currentUser = fresh;
+        localStorage.setItem('apex_current_user', JSON.stringify(currentUser));
+        syncUserToFirestore(currentUser);
+      }
+      updateAllUI();
+    }
+
+    function saveUser() {
+      if (!currentUser) return;
+      const idx = usersDB.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+      if (idx !== -1) usersDB[idx] = currentUser;
+      else usersDB.push(currentUser);
+      syncDB();
+    }
+
+    function updateAllUI() {
+      updateAdminUI();
+      if (!currentUser) return;
+      const bal = fmtNPR(currentUser.balance);
+      document.getElementById('headerBalance').textContent = bal;
+      document.getElementById('profBalance').textContent = bal;
+      document.getElementById('profName').textContent = currentUser.name;
+      document.getElementById('profEmail').textContent = currentUser.email;
+      document.getElementById('profAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('profGames').textContent = currentUser.gamesPlayed || 0;
+      document.getElementById('profWins').textContent = currentUser.wins || 0;
+      document.getElementById('profId').textContent = currentUser.id;
+      renderTxHistory();
+    }
+
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authError = document.getElementById('authError');
 
     tabLogin.onclick = () => {
-      authMode = "login";
-      tabLogin.classList.add("active");
-      tabRegister.classList.remove("active");
-      authSubmitBtn.textContent = "Login";
-      authError.textContent = "";
+      tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+      loginForm.classList.remove('hidden'); registerForm.classList.add('hidden');
+      authError.textContent = '';
     };
-
     tabRegister.onclick = () => {
-      authMode = "register";
-      tabRegister.classList.add("active");
-      tabLogin.classList.remove("active");
-      authSubmitBtn.textContent = "Register";
-      authError.textContent = "";
+      tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+      registerForm.classList.remove('hidden'); loginForm.classList.add('hidden');
+      authError.textContent = '';
     };
 
-    document.getElementById("authForm").onsubmit = async (e) => {
+    registerForm.onsubmit = (e) => {
       e.preventDefault();
-      authError.textContent = "";
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value;
-      try {
-        if (authMode === "register") {
-          await createUserWithEmailAndPassword(auth, email, pass);
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-        }
-      } catch (err) {
-        authError.textContent = err.message;
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      if (pass.length < 4) { authError.textContent = 'Password must be at least 4 characters.'; return; }
+      if (usersDB.some(u => u.email.toLowerCase() === email)) { authError.textContent = 'Account already exists. Please Login.'; return; }
+
+      const newUser = {
+        id: '#APX-' + Math.floor(1000 + Math.random() * 9000),
+        name, email, pass, balance: 0.00, gamesPlayed: 0, wins: 0, transactions: []
+      };
+      usersDB.push(newUser);
+      currentUser = newUser;
+      saveUser();
+      if (firebaseReady && firebaseAuth) {
+        firebaseAuth.createUserWithEmailAndPassword(email, pass).catch(() => {});
       }
+      enterApp();
+      showToast('Account created with NPR 0.00 balance. Deposit at least NPR 500 to play.', 'info');
     };
 
-    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const found = usersDB.find(u => u.email.toLowerCase() === email && u.pass === pass);
+      if (!found) { authError.textContent = 'Invalid email or password.'; return; }
+      currentUser = found;
+      saveUser();
+      if (firebaseReady && firebaseAuth) {
+        firebaseAuth.signInWithEmailAndPassword(email, pass).catch(() => {});
+      }
+      enterApp();
+    };
 
-    async function loadOrCreateProfile(user) {
-      const ref = doc(db, "users", user.uid);
-      const snap = await getDoc(ref);
-      if (!snap.exists()) {
-        const initial = {
-          email: user.email.toLowerCase(),
-          balance: 0,
-          role: user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase() ? "admin" : "user",
-          transactions: [{ type: "System", amount: 0, note: "Account created" }],
-          createdAt: serverTimestamp()
-        };
-        await setDoc(ref, initial);
-        userProfile = initial;
+    function enterApp() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      updateAllUI();
+      updateQrVisibility();
+      resizeCanvas();
+      if (!crashInitialized) {
+        crashInitialized = true;
+        renderHistory();
+        startWaitingPhase();
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('apex_current_user');
+      if (firebaseReady && firebaseAuth) {
+        firebaseAuth.signOut().catch(() => {});
+      }
+      updateAdminUI();
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+
+    function updateProfileName() {
+      const val = document.getElementById('updateNameInput').value.trim();
+      if (!val) return;
+      currentUser.name = val;
+      saveUser();
+      document.getElementById('updateNameInput').value = '';
+      showToast('Profile name updated!');
+    }
+
+    /* ================= NAVIGATION ================= */
+    function switchPage(pageName) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${pageName}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
+      if (pageName === 'crash') resizeCanvas();
+      if (pageName === 'wallet') {
+        updateQrVisibility();
+        updateAdminUI();
+      }
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+        /* ================= WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ================= */
+    let walletMode = 'deposit';
+    let selectedMethod = 'eSewa';
+
+    function updateQrVisibility() {
+      const qrBox = document.getElementById('esewaQrBox');
+      const qrImg = document.getElementById('esewaQrImg');
+      if (!qrBox || !qrImg) return;
+      if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) qrImg.setAttribute('src', ESEWA_QR_SRC);
+      qrBox.classList.toggle('show', walletMode === 'deposit' && selectedMethod === 'eSewa');
+    }
+
+    function switchWalletTab(mode) {
+      walletMode = mode;
+      const amtInput = document.getElementById('walletAmount');
+      const amtLabel = document.getElementById('walletAmountLabel');
+      document.getElementById('tabDeposit').classList.toggle('active', mode === 'deposit');
+      document.getElementById('tabWithdraw').classList.toggle('active', mode === 'withdraw');
+      document.getElementById('walletSubmitBtn').textContent = mode === 'deposit' ? 'CONFIRM DEPOSIT' : 'REQUEST WITHDRAW';
+
+      if (mode === 'deposit') {
+        amtLabel.textContent = `Amount (NPR) — Min. NPR ${MIN_DEPOSIT}`;
+        amtInput.min = MIN_DEPOSIT;
+        if (parseFloat(amtInput.value) < MIN_DEPOSIT) amtInput.value = MIN_DEPOSIT;
       } else {
-        userProfile = { balance: 0, transactions: [], ...snap.data() };
+        amtLabel.textContent = 'Amount (NPR)';
+        amtInput.min = 1;
       }
-      renderUI();
+      updateQrVisibility();
     }
 
-    function renderUI() {
-      document.getElementById("userEmailPill").textContent = currentUser.email;
-      document.getElementById("balancePill").textContent = fmtNPR(userProfile.balance);
-      document.getElementById("adminPanel").classList.toggle("hidden", !isHostAdmin());
+    function selectMethod(el, name) {
+      selectedMethod = name;
+      document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('walletAccountLabel').textContent = `${name} ID / Account Number`;
+      updateQrVisibility();
+    }
 
-      const tbody = document.getElementById("txTableBody");
-      const txs = [...(userProfile.transactions || [])].reverse();
-      tbody.innerHTML = txs.map((t) => `
+    function processWalletTx() {
+      const acc = document.getElementById('walletAccount').value.trim();
+      const amt = parseFloat(document.getElementById('walletAmount').value);
+      if (!acc) { showToast(`Please enter your ${selectedMethod} ID/number.`, 'error'); return; }
+      if (isNaN(amt) || amt <= 0) { showToast('Enter a valid amount.', 'error'); return; }
+
+      if (walletMode === 'deposit') {
+        if (amt < MIN_DEPOSIT) { showToast(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`, 'error'); return; }
+        currentUser.balance += amt;
+        currentUser.transactions.unshift({ type: 'Deposit', method: selectedMethod, amount: amt, status: 'Completed' });
+        showToast(`Deposited ${fmtNPR(amt)} via ${selectedMethod}!`);
+      } else {
+        if (amt > currentUser.balance) { showToast('Insufficient balance!', 'error'); return; }
+        currentUser.balance -= amt;
+        currentUser.transactions.unshift({ type: 'Withdraw', method: selectedMethod, amount: amt, status: 'Processed' });
+        showToast(`Withdrawal of ${fmtNPR(amt)} sent to ${selectedMethod} (${acc}).`);
+      }
+      saveUser();
+    }
+
+    function manualTopupUser() {
+      if (!isAdminUser()) {
+        updateAdminUI();
+        showToast('Access denied: only duttbhattram@gmail.com can add user balance.', 'error');
+        return;
+      }
+      const targetEmail = document.getElementById('topupEmail').value.trim().toLowerCase();
+      const amt = parseFloat(document.getElementById('topupAmount').value);
+      if (!targetEmail || isNaN(amt) || amt <= 0) { showToast('Enter valid user email and positive amount.', 'error'); return; }
+      const targetUser = usersDB.find(u => u.email.toLowerCase() === targetEmail);
+      if (!targetUser) { showToast('User not found with that email.', 'error'); return; }
+      targetUser.balance = Number(targetUser.balance || 0) + amt;
+      targetUser.transactions = targetUser.transactions || [];
+      targetUser.transactions.unshift({ type: 'Top-Up', method: 'Admin/QR', amount: amt, status: 'Approved' });
+      syncDB();
+      syncUserToFirestore(targetUser);
+      document.getElementById('topupAmount').value = '';
+      showToast(`Added ${fmtNPR(amt)} to ${targetUser.email}. New balance: ${fmtNPR(targetUser.balance)}`);
+    }
+
+    function renderTxHistory() {
+      const tbody = document.getElementById('txHistoryBody');
+      if (!currentUser.transactions || currentUser.transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = currentUser.transactions.slice(0, 10).map(tx => `
         <tr>
-          <td>${t.type || "-"}</td>
-          <td>${fmtNPR(t.amount)}</td>
-          <td>${t.note || "-"}</td>
+          <td style="font-weight:700;color:${tx.type === 'Withdraw' ? 'var(--accent-red)' : 'var(--accent-green)'};">${tx.type}</td>
+          <td>${tx.method}</td>
+          <td>${fmtNPR(tx.amount)}</td>
+          <td style="color:var(--text-muted);">${tx.status}</td>
         </tr>
-      `).join("");
+      `).join('');
     }
 
-    async function adjustBalance(delta, type, note) {
-      if (!currentUser) return;
-      const nextBalance = Number((Number(userProfile.balance || 0) + Number(delta)).toFixed(2));
-      if (nextBalance < 0) {
-        toast("Insufficient balance", true);
-        return false;
-      }
-      const tx = { type, amount: Number(delta), note, at: new Date().toISOString() };
-      await updateDoc(doc(db, "users", currentUser.uid), {
-        balance: nextBalance,
-        transactions: arrayUnion(tx)
-      });
-      userProfile.balance = nextBalance;
-      userProfile.transactions = [...(userProfile.transactions || []), tx];
-      renderUI();
-      return true;
+    /* ================= CAR RACING GAME ================= */
+    let selectedCar = 0;
+    let racing = false;
+
+    function selectCar(idx) {
+      if (racing) return;
+      selectedCar = idx;
+      document.querySelectorAll('.car-option').forEach((el, i) => el.classList.toggle('selected', i === idx));
     }
 
-    // Deposit Request
-    document.getElementById("depositBtn").onclick = async () => {
-      const amt = parseFloat(document.getElementById("depositAmt").value);
-      const refNote = document.getElementById("depositRef").value.trim() || "eSewa deposit request";
-      if (!amt || amt <= 0) return toast("Enter valid amount", true);
-      await adjustBalance(0, "Deposit Request", `${refNote} (Pending host approval for NPR ${amt})`);
-      toast("Deposit request recorded. Host can credit your balance.");
-    };
-
-    // Host Admin Send Balance to any user email
-    document.getElementById("adminSendBtn").onclick = async () => {
-      const statusEl = document.getElementById("adminStatus");
-      statusEl.textContent = "";
-      if (!isHostAdmin()) {
-        toast("Only host admin can send balance", true);
+    function startRace() {
+      if (racing) return;
+      if (!currentUser || currentUser.balance <= 0) {
+        showToast(`Your balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
         return;
       }
-      const targetEmail = document.getElementById("adminTargetEmail").value.trim().toLowerCase();
-      const amt = parseFloat(document.getElementById("adminAmount").value);
-      if (!targetEmail || !amt || amt <= 0) {
-        toast("Enter valid email and amount", true);
-        return;
-      }
+      const bet = parseFloat(document.getElementById('raceBetInput').value);
+      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
 
-      try {
-        const q = query(collection(db, "users"), where("email", "==", targetEmail));
-        const snap = await getDocs(q);
-        if (snap.empty) {
-          statusEl.style.color = "var(--accent-red)";
-          statusEl.textContent = "User not found in Firestore (ask user to log in once first).";
-          return;
+      racing = true;
+      currentUser.balance -= bet;
+      currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
+      saveUser();
+
+      const btn = document.getElementById('startRaceBtn');
+      const resultEl = document.getElementById('raceResult');
+      btn.disabled = true;
+      resultEl.style.color = 'var(--accent-gold)';
+      resultEl.textContent = '🚦 Racing in progress...';
+
+      let pos = [10, 10, 10];
+      const trackWidth = document.querySelector('.lane').clientWidth - 70;
+      const names = ['Red Nitro', 'Blue Apex', 'Gold Fury'];
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 3; i++) {
+          pos[i] += 8 + Math.random() * 24;
+          document.getElementById(`car${i}`).style.left = Math.min(pos[i], trackWidth) + 'px';
         }
-        const targetDoc = snap.docs[0];
-        const data = targetDoc.data();
-        const nextBal = Number((Number(data.balance || 0) + amt).toFixed(2));
-        const tx = {
-          type: "Admin Top-Up",
-          amount: amt,
-          note: `Sent by host ${ADMIN_EMAIL}`,
-          at: new Date().toISOString()
-        };
-        await updateDoc(doc(db, "users", targetDoc.id), {
-          balance: nextBal,
-          transactions: arrayUnion(tx)
-        });
-        statusEl.style.color = "var(--accent-green)";
-        statusEl.textContent = `Sent ${fmtNPR(amt)} to ${targetEmail}. New balance: ${fmtNPR(nextBal)}.`;
-        toast(`Sent ${fmtNPR(amt)} to ${targetEmail}`);
-      } catch (err) {
-        statusEl.style.color = "var(--accent-red)";
-        statusEl.textContent = err.message;
-      }
-    };
+        const winner = pos.findIndex(p => p >= trackWidth);
+        if (winner !== -1) {
+          clearInterval(interval);
+          racing = false;
+          btn.disabled = false;
+          if (winner === selectedCar) {
+            const winAmt = bet * 2.5;
+            currentUser.balance += winAmt;
+            currentUser.wins = (currentUser.wins || 0) + 1;
+            resultEl.style.color = 'var(--accent-green)';
+            resultEl.textContent = `🏆 YOU WON! ${names[winner]} finished 1st (+${fmtNPR(winAmt)})`;
+            showToast(`Won ${fmtNPR(winAmt)} in Car Racing!`);
+          } else {
+            resultEl.style.color = 'var(--accent-red)';
+            resultEl.textContent = `❌ ${names[winner]} won. Better luck next race!`;
+          }
+          saveUser();
+        }
+      }, 100);
+    }
+        /* ================= ROCKET CRASH GAME ================= */
+    let crashInitialized = false;
+    let gameState = 'WAITING';
+    let multiplier = 1.00;
+    let crashPoint = 1.00;
+    let waitTimer = 5.0;
+    let roundStartTime = 0;
+    let hasPlacedBet = false;
+    let hasCashedOut = false;
+    let currentBetAmount = 0;
+    let history = [1.45, 2.81, 1.05, 5.20, 1.92, 3.14];
+    let livePlayers = [];
+    const botNames = ['Trader_NP', 'Sagar_X', 'Alex99', 'RocketMan', 'Maya_FX', 'Kiran_PRO'];
 
-    // Rocket Crash Loop
-    const canvas = document.getElementById("crashCanvas");
-    const ctx = canvas.getContext("2d");
-    let phase = "WAITING"; // WAITING | RUNNING | CRASHED
-    let multiplier = 1.0;
-    let crashAt = 2.0;
-    let placedBet = 0;
-    let cashedOut = false;
-    let history = [1.85, 3.12, 1.24, 5.40];
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const crashBtn = document.getElementById('crashActionBtn');
 
-    window.setCrashBet = (v) => {
-      document.getElementById("crashBetInput").value = v;
-    };
+    function resizeCanvas() {
+      if (!canvas.parentElement) return;
+      canvas.width = canvas.parentElement.clientWidth || 600;
+      canvas.height = canvas.parentElement.clientHeight || 420;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function modBet(val) {
+      const inp = document.getElementById('betInput');
+      let cur = parseFloat(inp.value) || 0;
+      const maxBal = currentUser ? currentUser.balance : 0;
+      if (val === 'half') inp.value = Math.max(1, (cur / 2).toFixed(0));
+      else if (val === 'double') inp.value = Math.max(1, Math.min(maxBal, (cur * 2)).toFixed(0));
+      else inp.value = val;
+    }
 
     function renderHistory() {
-          document.getElementById("crashHistory").innerHTML = history
-        .slice(-8)
-        .map((m) => `<span class="pill" style="color:${m >= 2 ? "var(--accent-green)" : "var(--accent-red)"}">${m.toFixed(2)}x</span>`)
-        .join("");
+      const bar = document.getElementById('historyBar');
+      bar.innerHTML = '<span style="color:var(--text-muted);font-size:0.85rem;margin-right:4px;">History:</span>';
+      history.slice(0, 12).forEach(v => {
+        const s = document.createElement('span');
+        s.className = 'pill ' + (v < 1.5 ? 'pill-low' : v < 3 ? 'pill-mid' : 'pill-high');
+        s.textContent = v.toFixed(2) + 'x';
+        bar.appendChild(s);
+      });
     }
 
-    function drawCrash() {
-      canvas.width = canvas.clientWidth || 500;
-      canvas.height = canvas.clientHeight || 280;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "#2979ff";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(20, canvas.height - 20);
-      const progress = Math.min(1, (multiplier - 1) / 4);
-      ctx.quadraticCurveTo(
-        canvas.width * 0.5,
-        canvas.height - 20,
-        20 + progress * (canvas.width - 50),
-        canvas.height - 20 - progress * (canvas.height - 60)
-      );
-      ctx.stroke();
-    }
-
-    const crashBtn = document.getElementById("crashActionBtn");
-    crashBtn.onclick = async () => {
-      if (!currentUser) return;
-      if (phase === "WAITING" && placedBet === 0) {
-        const amt = parseFloat(document.getElementById("crashBetInput").value);
-        if (!amt || amt <= 0) return toast("Invalid bet", true);
-        const ok = await adjustBalance(-amt, "Crash Bet", "Placed bet in Rocket Crash");
-        if (!ok) return;
-        placedBet = amt;
-        cashedOut = false;
-        crashBtn.textContent = "Bet Placed (Wait for launch)";
-        crashBtn.disabled = true;
-      } else if (phase === "RUNNING" && placedBet > 0 && !cashedOut) {
-        const payout = Number((placedBet * multiplier).toFixed(2));
-        cashedOut = true;
-        placedBet = 0;
-        await adjustBalance(payout, "Crash Win", `Cashed out at ${multiplier.toFixed(2)}x`);
-        toast(`Cashed out ${fmtNPR(payout)}!`);
-        crashBtn.disabled = true;
+    function spawnBots() {
+      livePlayers = [];
+      for (let i = 0; i < 7; i++) {
+        livePlayers.push({
+          name: botNames[i % botNames.length] + (10 + i),
+          bet: [50, 100, 200, 500][i % 4],
+          target: +(1.2 + Math.random() * 4).toFixed(2),
+          cashedOut: false
+        });
       }
-    };
+      renderFeed();
+    }
 
-    function startCrashCycle() {
-      renderHistory();
-      setInterval(async () => {
-        if (phase === "WAITING") {
-          phase = "RUNNING";
-          multiplier = 1.0;
-          crashAt = Number((1.15 + Math.random() * Math.random() * 6).toFixed(2));
-          document.getElementById("crashStatus").textContent = "Rocket flying! Cash out before crash.";
-          if (placedBet > 0 && !cashedOut) {
-            crashBtn.textContent = "Cash Out";
-            crashBtn.className = "btn btn-primary";
-            crashBtn.disabled = false;
-          }
-        } else if (phase === "RUNNING") {
-          multiplier = Number((multiplier + 0.08 * multiplier).toFixed(2));
-          if (multiplier >= crashAt) {
-            phase = "CRASHED";
-            history.push(crashAt);
-            renderHistory();
-            document.getElementById("crashMult").style.color = "var(--accent-red)";
-            document.getElementById("crashMult").textContent = crashAt.toFixed(2) + "x";
-            document.getElementById("crashStatus").textContent = "Crashed!";
-            placedBet = 0;
-            cashedOut = false;
-            crashBtn.textContent = "Place Bet";
-            crashBtn.className = "btn btn-primary";
-            crashBtn.disabled = false;
-          } else {
-            document.getElementById("crashMult").style.color = "var(--accent-green)";
-            document.getElementById("crashMult").textContent = multiplier.toFixed(2) + "x";
-          }
+    function renderFeed() {
+      const list = document.getElementById('feedList');
+      list.innerHTML = '';
+      document.getElementById('playerCount').textContent = livePlayers.length + (hasPlacedBet ? 1 : 0);
+      if (hasPlacedBet) {
+        list.innerHTML += `<div class="feed-row ${hasCashedOut ? 'won' : ''}"><span style="color:var(--accent-gold);font-weight:700;">You</span><span>${fmtNPR(currentBetAmount)}</span><span style="color:var(--accent-green);font-weight:700;">${hasCashedOut ? multiplier.toFixed(2)+'x' : '...'}</span></div>`;
+      }
+      livePlayers.forEach(p => {
+        list.innerHTML += `<div class="feed-row ${p.cashedOut ? 'won' : ''}"><span style="color:var(--text-muted);">${p.name}</span><span>${fmtNPR(p.bet)}</span><span style="color:var(--accent-green);font-weight:700;">${p.cashedOut ? p.target.toFixed(2)+'x' : '-'}</span></div>`;
+      });
+    }
+
+    function updateCrashBtn() {
+      if (gameState === 'WAITING') {
+        crashBtn.textContent = hasPlacedBet ? `BET PLACED (${fmtNPR(currentBetAmount)})` : 'PLACE BET';
+        crashBtn.className = 'btn-action ' + (hasPlacedBet ? 'btn-wait' : 'btn-bet');
+        crashBtn.disabled = hasPlacedBet;
+      } else if (gameState === 'RUNNING') {
+        if (hasPlacedBet && !hasCashedOut) {
+          crashBtn.textContent = `CASH OUT (${fmtNPR(currentBetAmount * multiplier)})`;
+          crashBtn.className = 'btn-action btn-cashout';
+          crashBtn.disabled = false;
         } else {
-          phase = "WAITING";
-          multiplier = 1.0;
-          document.getElementById("crashMult").style.color = "var(--accent-green)";
-          document.getElementById("crashMult").textContent = "1.00x";
-          document.getElementById("crashStatus").textContent = "Waiting for next round...";
+          crashBtn.textContent = hasCashedOut ? 'CASHED OUT!' : 'WAITING...';
+          crashBtn.className = 'btn-action btn-wait';
+          crashBtn.disabled = true;
         }
-        drawCrash();
-      }, 220);
+      } else {
+        crashBtn.textContent = 'CRASHED';
+        crashBtn.className = 'btn-action btn-wait';
+        crashBtn.disabled = true;
+      }
+      document.getElementById('statActiveBet').textContent = hasPlacedBet ? fmtNPR(currentBetAmount) : fmtNPR(0);
+      document.getElementById('statPayout').textContent = (hasPlacedBet && !hasCashedOut && gameState === 'RUNNING') ? fmtNPR(currentBetAmount * multiplier) : fmtNPR(0);
     }
 
-    // Turbo Car Race
-    document.getElementById("raceStartBtn").onclick = async () => {
-      if (!currentUser) return;
-      const choice = parseInt(document.getElementById("raceCarSelect").value, 10);
-      const bet = parseFloat(document.getElementById("raceBetInput").value);
-      if (!bet || bet <= 0) return toast("Invalid bet", true);
-      const ok = await adjustBalance(-bet, "Race Bet", `Bet on Car #${choice + 1}`);
-      if (!ok) return;
+    function drawGraph(mult, crashed) {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      if (gameState === 'WAITING') return;
+      const pad = 40;
+      const prog = Math.min((mult - 1) / 5, 1);
+      const ex = pad + prog * (w - pad * 2);
+      const ey = h - pad - Math.pow(prog, 1.35) * (h - pad * 2);
 
-      const pos = [0, 0, 0];
-      const btn = document.getElementById("raceStartBtn");
-      btn.disabled = true;
-      document.getElementById("raceResult").textContent = "Race in progress...";
+      ctx.beginPath();
+      ctx.moveTo(pad, h - pad);
+      ctx.quadraticCurveTo(pad + (ex - pad) * 0.6, h - pad, ex, ey);
+      ctx.strokeStyle = crashed ? '#ff3d57' : '#00e676';
+      ctx.lineWidth = 4;
+      ctx.stroke();
 
-      const timer = setInterval(async () => {
-        for (let i = 0; i < 3; i++) {
-          pos[i] += 4 + Math.random() * 9;
-          document.getElementById("car" + i).style.transform = `translateX(${Math.min(pos[i], 360)}px)`;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 7, 0, Math.PI * 2);
+      ctx.fillStyle = crashed ? '#ff3d57' : '#fff';
+      ctx.fill();
+    }
+
+    function startWaitingPhase() {
+      gameState = 'WAITING';
+      multiplier = 1.00; waitTimer = 5.0; hasPlacedBet = false; hasCashedOut = false; currentBetAmount = 0;
+      document.getElementById('multiplierDisplay').textContent = '1.00x';
+      document.getElementById('multiplierDisplay').style.color = 'var(--accent-blue)';
+      document.getElementById('statusText').style.color = 'var(--accent-blue)';
+      spawnBots(); updateCrashBtn(); drawGraph(1, false);
+
+      let last = performance.now();
+      function loop(now) {
+        waitTimer -= (now - last) / 1000;
+        last = now;
+        if (waitTimer <= 0) { startRunningPhase(); return; }
+        document.getElementById('statusText').textContent = `Next round in ${waitTimer.toFixed(1)}s`;
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function startRunningPhase() {
+      gameState = 'RUNNING';
+      const r = Math.random();
+      crashPoint = r < 0.03 ? 1.00 : Math.min(Math.max(1.01, 0.99 / (1 - r)), 50);
+      roundStartTime = performance.now();
+      document.getElementById('multiplierDisplay').style.color = '#fff';
+      document.getElementById('statusText').textContent = 'In Flight...';
+
+      function loop(now) {
+        multiplier = Math.exp(0.18 * ((now - roundStartTime) / 1000));
+        if (multiplier >= crashPoint) {
+          multiplier = crashPoint; gameState = 'CRASHED';
+          document.getElementById('multiplierDisplay').textContent = crashPoint.toFixed(2) + 'x';
+          document.getElementById('multiplierDisplay').style.color = 'var(--accent-red)';
+          document.getElementById('statusText').textContent = 'CRASHED!';
+          document.getElementById('statusText').style.color = 'var(--accent-red)';
+          history.unshift(crashPoint); renderHistory(); drawGraph(crashPoint, true); updateCrashBtn();
+          setTimeout(startWaitingPhase, 3000);
+          return;
         }
-        const winner = pos.findIndex((p) => p >= 360);
-        if (winner !== -1) {
-          clearInterval(timer);
-          btn.disabled = false;
-          if (winner === choice) {
-            const winAmt = Number((bet * 2.5).toFixed(2));
-            await adjustBalance(winAmt, "Race Win", `Car #${winner + 1} won!`);
-            document.getElementById("raceResult").textContent = `Car #${winner + 1} won! You earned ${fmtNPR(winAmt)}.`;
-          } else {
-            document.getElementById("raceResult").textContent = `Car #${winner + 1} won. Better luck next race!`;
-          }
+        const auto = parseFloat(document.getElementById('autoCashoutInput').value);
+        if (hasPlacedBet && !hasCashedOut && !isNaN(auto) && multiplier >= auto) cashOut();
+        livePlayers.forEach(p => { if (!p.cashedOut && multiplier >= p.target) p.cashedOut = true; });
+        renderFeed();
+        document.getElementById('multiplierDisplay').textContent = multiplier.toFixed(2) + 'x';
+        drawGraph(multiplier, false); updateCrashBtn();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function cashOut() {
+      if (!hasPlacedBet || hasCashedOut || gameState !== 'RUNNING') return;
+      hasCashedOut = true;
+      const payout = currentBetAmount * multiplier;
+      currentUser.balance += payout;
+      currentUser.wins = (currentUser.wins || 0) + 1;
+      saveUser();
+      updateCrashBtn();
+      renderFeed();
+      showToast(`Cashed out ${fmtNPR(payout)} at ${multiplier.toFixed(2)}x!`);
+    }
+
+    crashBtn.onclick = () => {
+      if (gameState === 'WAITING' && !hasPlacedBet) {
+        if (!currentUser || currentUser.balance <= 0) {
+          showToast(`Balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
+          return;
         }
-      }, 120);
+        const amt = parseFloat(document.getElementById('betInput').value);
+        if (isNaN(amt) || amt <= 0 || amt > currentUser.balance) {
+          showToast('Invalid bet or insufficient balance!', 'error');
+          return;
+        }
+        currentUser.balance -= amt;
+        currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
+        currentBetAmount = amt;
+        hasPlacedBet = true;
+        saveUser();
+        updateCrashBtn();
+        renderFeed();
+      } else if (gameState === 'RUNNING' && hasPlacedBet && !hasCashedOut) {
+        cashOut();
+      }
     };
 
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (user) {
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("mainApp").classList.remove("hidden");
-        await loadOrCreateProfile(user);
-        startCrashCycle();
-      } else {
-        document.getElementById("mainApp").classList.add("hidden");
-        document.getElementById("authScreen").classList.remove("hidden");
-      }
-    });
+    updateAdminUI();
+    if (currentUser) enterApp();
   </script>
 </body>
 </html>
