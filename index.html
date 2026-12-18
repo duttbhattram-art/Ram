@@ -36,7 +36,6 @@
     }
 
     .hidden { display: none !important; }
-
     /* ---------- TOAST NOTIFICATIONS ---------- */
     #toastContainer {
       position: fixed;
@@ -61,6 +60,7 @@
     }
     .toast.error { border-left-color: var(--accent-red); }
     .toast.info { border-left-color: var(--accent-blue); }
+
     /* ---------- AUTH PAGE (LOGIN / REGISTER) ---------- */
     #authScreen {
       min-height: 100vh;
@@ -70,7 +70,6 @@
       padding: 20px;
       background: radial-gradient(circle at top right, #1a2639 0%, #0b0e14 60%);
     }
-
     .auth-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -80,455 +79,126 @@
       max-width: 420px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
-
-    .auth-logo {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
+    .auth-logo { text-align: center; font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
     .auth-logo span { color: var(--accent-green); }
-    .auth-sub {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
+    .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
     .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-input);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 20px;
-      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-input);
+      border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--border);
     }
-
     .auth-tab {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-
-    .auth-tab.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
-
+    .auth-tab.active { background: var(--bg-card); color: var(--text-main); }
     .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
     .form-control {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; outline: none;
     }
     .form-control:focus { border-color: var(--accent-green); }
-
     .btn-primary {
-      width: 100%;
-      background: var(--accent-green);
-      color: #000;
-      border: none;
-      padding: 13px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
+      width: 100%; background: var(--accent-green); color: #000; border: none;
+      padding: 13px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.15s;
     }
     .btn-primary:hover { background: #33eb91; }
-
-    .auth-error {
-      color: var(--accent-red);
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      text-align: center;
-      min-height: 18px;
-    }
+    .auth-error { color: var(--accent-red); font-size: 0.85rem; margin-bottom: 12px; text-align: center; min-height: 18px; }
 
     /* ---------- HEADER & NAVIGATION ---------- */
     header {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-
-    .brand {
-      font-size: 1.3rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .brand span { color: var(--accent-green); }
-
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s;
     }
     .nav-btn:hover { color: var(--text-main); background: var(--bg-card); }
-    .nav-btn.active {
-      background: rgba(0, 230, 118, 0.12);
-      color: var(--accent-green);
-      border-color: rgba(0, 230, 118, 0.3);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .nav-btn.active { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.3); }
+    .header-right { display: flex; align-items: center; gap: 12px; }
     .balance-pill {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 8px;
     }
     .balance-pill span { color: var(--accent-green); font-size: 1.05rem; }
-
     .btn-small {
-      background: var(--accent-blue);
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.85rem;
-      }
-    /* ---------- PAGES WRAPPER ---------- */
-    .page-view {
-      flex: 1;
-      padding: 20px 24px;
-      max-width: 1500px;
-      width: 100%;
-      margin: 0 auto;
+      background: var(--accent-blue); color: #fff; border: none;
+      padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
     }
 
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    /* ---------- CRASH GAME ---------- */
+    /* ---------- PAGES & CRASH ---------- */
+    .page-view { flex: 1; padding: 20px 24px; max-width: 1500px; width: 100%; margin: 0 auto; }
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
     .history-bar {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 16px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      align-items: center;
-      margin-bottom: 16px;
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; align-items: center; margin-bottom: 16px;
     }
-    .pill {
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
+    .pill { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
     .pill-low { background: rgba(255, 61, 87, 0.15); color: #ff6b81; }
     .pill-mid { background: rgba(41, 121, 255, 0.15); color: #5c9eff; }
     .pill-high { background: rgba(0, 230, 118, 0.15); color: #00e676; }
-
-    .crash-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr 270px;
-      gap: 16px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .btn-quick {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
+    .crash-grid { display: grid; grid-template-columns: 300px 1fr 270px; gap: 16px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .btn-quick { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 6px; border-radius: 6px; cursor: pointer; font-weight: 600; }
     .btn-quick:hover { color: #fff; background: var(--bg-card); }
-
-    .btn-action {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 12px;
-    }
+    .btn-action { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-top: 12px; }
     .btn-bet { background: var(--accent-green); color: #000; }
     .btn-cashout { background: var(--accent-gold); color: #000; }
     .btn-wait { background: #2c3545; color: var(--text-muted); cursor: not-allowed; }
-
-    .canvas-box {
-      position: relative;
-      padding: 0;
-      overflow: hidden;
-      min-height: 430px;
-      background: radial-gradient(circle at 50% 85%, #16253b 0%, #0b0e14 100%);
-    }
+    .canvas-box { position: relative; padding: 0; overflow: hidden; min-height: 430px; background: radial-gradient(circle at 50% 85%, #16253b 0%, #0b0e14 100%); }
     canvas { width: 100%; height: 100%; display: block; }
-    .canvas-overlay {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      pointer-events: none;
-    }
+    .canvas-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
     .mult-text { font-size: 4.2rem; font-weight: 800; line-height: 1; }
     .status-text { font-size: 1.1rem; font-weight: 700; margin-top: 8px; letter-spacing: 1px; }
-
-    .feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 390px;
-      overflow-y: auto;
-      margin-top: 10px;
-    }
-    .feed-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      padding: 8px;
-      background: var(--bg-input);
-      border-radius: 6px;
-    }
+    .feed-list { display: flex; flex-direction: column; gap: 6px; max-height: 390px; overflow-y: auto; margin-top: 10px; }
+    .feed-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px; background: var(--bg-input); border-radius: 6px; }
     .feed-row.won { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.3); }
 
     /* ---------- CAR RACING GAME ---------- */
-    .race-grid {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 16px;
-    }
-    .car-select-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .car-option {
-      background: var(--bg-input);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .car-option.selected {
-      border-color: var(--accent-green);
-      background: rgba(0, 230, 118, 0.1);
-    }
+    .race-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+    .car-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .car-option { background: var(--bg-input); border: 2px solid var(--border); border-radius: 10px; padding: 12px 6px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .car-option.selected { border-color: var(--accent-green); background: rgba(0, 230, 118, 0.1); }
     .car-option .emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
     .car-option .name { font-size: 0.8rem; font-weight: 700; }
-
-    .track-container {
-      background: #141922;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      position: relative;
-    }
+    .track-container { background: #141922; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
     .lane {
-      background: #222938;
-      height: 64px;
-      border-radius: 10px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      border-left: 6px solid var(--accent-blue);
-      border-right: 10px repeating-linear-gradient(45deg, #fff, #fff 6px, #000 6px, #000 12px);
-      overflow: hidden;
+      background: #222938; height: 64px; border-radius: 10px; position: relative; display: flex; align-items: center;
+      border-left: 6px solid var(--accent-blue); border-right: 10px repeating-linear-gradient(45deg, #fff, #fff 6px, #000 6px, #000 12px); overflow: hidden;
     }
-    .lane-label {
-      position: absolute;
-      left: 12px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-    }
-    .racer {
-      position: absolute;
-      left: 10px;
-      font-size: 2.3rem;
-      transition: left 0.12s linear;
-      transform: scaleX(-1);
-      z-index: 2;
-    }
-    .race-result {
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      min-height: 30px;
-      }
-    /* ---------- WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ---------- */
-    .wallet-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .method-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .method-btn {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 6px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .method-btn.active {
-      border-color: var(--accent-green);
-      color: var(--accent-green);
-      background: rgba(0, 230, 118, 0.08);
-    }
-
-    .qr-box {
-      display: none;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
+    .lane-label { position: absolute; left: 12px; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+    .racer { position: absolute; left: 10px; font-size: 2.3rem; transition: left 0.12s linear; transform: scaleX(-1); z-index: 2; }
+    .race-result { text-align: center; font-size: 1.25rem; font-weight: 800; min-height: 30px; }
+  </style>
+</head>
+/* ---------- WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ---------- */
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .method-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .method-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .method-btn.active { border-color: var(--accent-green); color: var(--accent-green); background: rgba(0, 230, 118, 0.08); }
+    .qr-box { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; text-align: center; }
     .qr-box.show { display: block; }
-    .qr-box img {
-      max-width: 210px;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      background: #fff;
-      padding: 6px;
-      margin: 8px auto;
-      display: block;
-    }
-    .qr-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .qr-box img { max-width: 210px; width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; margin: 8px auto; display: block; }
+    .qr-meta { font-size: 0.85rem; color: var(--text-muted); }
     .qr-meta strong { color: var(--text-main); }
-
-    .admin-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--border);
-    }
-    .admin-row {
-      display: grid;
-      grid-template-columns: 1.3fr 0.8fr auto;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .tx-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.88rem;
-    }
-    .tx-table th, .tx-table td {
-      padding: 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
+    .admin-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .admin-row { display: grid; grid-template-columns: 1.3fr 0.8fr auto; gap: 8px; margin-top: 8px; }
+    .tx-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .tx-table th, .tx-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
     .tx-table th { color: var(--text-muted); font-weight: 600; }
 
     /* ---------- PROFILE PAGE ---------- */
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
+    .profile-header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
     .avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #000;
+      width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #000;
     }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
     .stat-card .label { color: var(--text-muted); font-size: 0.85rem; }
     .stat-card .value { font-size: 1.6rem; font-weight: 800; margin-top: 6px; }
 
@@ -539,8 +209,7 @@
     }
   </style>
 </head>
-  <body>
-
+<body>
   <div id="toastContainer"></div>
 
   <!-- ================= AUTH SCREEN ================= -->
@@ -548,15 +217,12 @@
     <div class="auth-card">
       <div class="auth-logo">🚀 <span>APEX</span>TRADE</div>
       <div class="auth-sub">Pro Trading & Gaming Platform</div>
-
       <div class="auth-tabs">
         <button class="auth-tab active" id="tabLogin">Login</button>
         <button class="auth-tab" id="tabRegister">Register</button>
       </div>
-
       <div class="auth-error" id="authError"></div>
 
-      <!-- Login Form -->
       <form id="loginForm">
         <div class="form-group">
           <label>Email Address</label>
@@ -569,7 +235,6 @@
         <button type="submit" class="btn-primary">LOGIN TO ACCOUNT</button>
       </form>
 
-      <!-- Register Form -->
       <form id="registerForm" class="hidden">
         <div class="form-group">
           <label>Full Name</label>
@@ -587,7 +252,6 @@
       </form>
     </div>
   </div>
-
   <!-- ================= MAIN APP ================= -->
   <div id="mainApp" class="hidden">
     <header>
@@ -599,18 +263,16 @@
         <button class="nav-btn" data-page="profile">👤 Profile</button>
       </nav>
       <div class="header-right">
-        <div class="balance-pill">
-          Wallet: <span id="headerBalance">NPR 0.00</span>
-        </div>
+        <div class="balance-pill">Wallet: <span id="headerBalance">NPR 0.00</span></div>
         <button class="btn-small" onclick="switchPage('wallet')">+ Deposit</button>
       </div>
     </header>
+
     <!-- PAGE 1: ROCKET CRASH -->
     <section id="page-crash" class="page-view">
       <div class="history-bar" id="historyBar">
         <span style="color:var(--text-muted);font-size:0.85rem;margin-right:4px;">History:</span>
       </div>
-
       <div class="crash-grid">
         <div class="panel">
           <div class="form-group">
@@ -633,7 +295,6 @@
             <div style="display:flex;justify-content:space-between;"><span>Potential Payout:</span><strong id="statPayout" style="color:var(--accent-green);">NPR 0.00</strong></div>
           </div>
         </div>
-
         <div class="panel canvas-box">
           <canvas id="gameCanvas"></canvas>
           <div class="canvas-overlay">
@@ -641,7 +302,6 @@
             <div id="statusText" class="status-text" style="color:var(--accent-blue);">Next round in 5.0s</div>
           </div>
         </div>
-
         <div class="panel">
           <div style="display:flex;justify-content:space-between;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--border);">
             <span>Live Players</span>
@@ -658,48 +318,25 @@
         <div class="panel">
           <h3 style="margin-bottom:12px;">🏎️ Turbo Car Racing</h3>
           <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Pick your car and place a bet. Win <strong>2.5x</strong> your bet if your car finishes 1st!</p>
-
           <div class="form-group">
             <label>Select Your Car</label>
             <div class="car-select-grid">
-              <div class="car-option selected" data-car="0" onclick="selectCar(0)">
-                <span class="emoji">🏎️</span>
-                <span class="name">Red Nitro</span>
-              </div>
-              <div class="car-option" data-car="1" onclick="selectCar(1)">
-                <span class="emoji">🚓</span>
-                <span class="name">Blue Apex</span>
-              </div>
-              <div class="car-option" data-car="2" onclick="selectCar(2)">
-                <span class="emoji">🚕</span>
-                <span class="name">Gold Fury</span>
-              </div>
+              <div class="car-option selected" data-car="0" onclick="selectCar(0)"><span class="emoji">🏎️</span><span class="name">Red Nitro</span></div>
+              <div class="car-option" data-car="1" onclick="selectCar(1)"><span class="emoji">🚓</span><span class="name">Blue Apex</span></div>
+              <div class="car-option" data-car="2" onclick="selectCar(2)"><span class="emoji">🚕</span><span class="name">Gold Fury</span></div>
             </div>
           </div>
-
           <div class="form-group" style="margin-top:14px;">
             <label>Bet Amount (NPR)</label>
             <input type="number" id="raceBetInput" class="form-control" value="50" min="1" />
           </div>
-
           <button id="startRaceBtn" class="btn-primary" onclick="startRace()">🏁 START RACE (Win 2.5x)</button>
         </div>
-
         <div class="track-container">
           <div class="race-result" id="raceResult">Choose a car and click Start Race!</div>
-
-          <div class="lane">
-            <span class="lane-label">Lane 1 — Red Nitro</span>
-            <div class="racer" id="car0">🏎️</div>
-          </div>
-          <div class="lane">
-            <span class="lane-label">Lane 2 — Blue Apex</span>
-            <div class="racer" id="car1">🚓</div>
-          </div>
-          <div class="lane">
-            <span class="lane-label">Lane 3 — Gold Fury</span>
-            <div class="racer" id="car2">🚕</div>
-          </div>
+          <div class="lane"><span class="lane-label">Lane 1 — Red Nitro</span><div class="racer" id="car0">🏎️</div></div>
+          <div class="lane"><span class="lane-label">Lane 2 — Blue Apex</span><div class="racer" id="car1">🚓</div></div>
+          <div class="lane"><span class="lane-label">Lane 3 — Gold Fury</span><div class="racer" id="car2">🚕</div></div>
         </div>
       </div>
     </section>
@@ -712,7 +349,6 @@
             <button class="auth-tab active" id="tabDeposit" onclick="switchWalletTab('deposit')">Deposit</button>
             <button class="auth-tab" id="tabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw</button>
           </div>
-
           <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">Payment Method</label>
           <div class="method-pills">
             <button class="method-btn active" onclick="selectMethod(this, 'eSewa')">eSewa</button>
@@ -720,13 +356,11 @@
             <button class="method-btn" onclick="selectMethod(this, 'IME Pay')">IME Pay</button>
             <button class="method-btn" onclick="selectMethod(this, 'Bank')">Bank</button>
           </div>
-
           <div id="esewaQrBox" class="qr-box">
             <div class="qr-meta">Scan to Deposit via eSewa — <strong>Kapil B.k.</strong> (<code>9747904676</code>)</div>
             <img id="esewaQrImg" src="" alt="eSewa QR Code — Kapil B.k. 9747904676" />
             <div class="qr-meta">Pay at least <strong>NPR 500</strong> and enter your sender ID/number below</div>
           </div>
-
           <div class="form-group">
             <label id="walletAccountLabel">eSewa ID / Phone Number</label>
             <input type="text" class="form-control" id="walletAccount" placeholder="e.g. 98XXXXXXXX" />
@@ -737,10 +371,10 @@
           </div>
           <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">CONFIRM DEPOSIT</button>
 
-          <!-- Manual Balance Top-Up for Users -->
-          <div class="admin-box">
-            <h4 style="margin-bottom:4px;">🛠️ Manual Balance Top-Up (User Balance Update)</h4>
-            <p style="font-size:0.8rem;color:var(--text-muted);">After confirming payment in your wallet/QR, enter the user's registered email and amount to add balance.</p>
+          <!-- Admin-Only Manual Balance Top-Up -->
+          <div id="adminTopupBox" class="admin-box hidden">
+            <h4 style="margin-bottom:4px;">🛠️ Admin Manual Balance Top-Up</h4>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>bhattaram290@gmail.com</strong> can add balance to any registered user.</p>
             <div class="admin-row">
               <input type="email" id="topupEmail" class="form-control" placeholder="User email (e.g. user@mail.com)" />
               <input type="number" id="topupAmount" class="form-control" placeholder="Amount" min="1" />
@@ -753,9 +387,7 @@
           <h3 style="margin-bottom:10px;">📜 Transaction History</h3>
           <div style="overflow-x:auto;">
             <table class="tx-table">
-              <thead>
-                <tr><th>Type</th><th>Method</th><th>Amount</th><th>Status</th></tr>
-              </thead>
+              <thead><tr><th>Type</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
               <tbody id="txHistoryBody">
                 <tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>
               </tbody>
@@ -779,26 +411,12 @@
             <button class="btn-small" style="background:var(--accent-red);" onclick="logout()">Logout</button>
           </div>
         </div>
-
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="label">Current Balance</div>
-            <div class="value" id="profBalance" style="color:var(--accent-green);">NPR 0.00</div>
-          </div>
-          <div class="stat-card">
-            <div class="label">Total Games Played</div>
-            <div class="value" id="profGames">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="label">Total Wins</div>
-            <div class="value" id="profWins" style="color:var(--accent-gold);">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="label">User ID</div>
-            <div class="value" id="profId" style="font-size:1.2rem;color:var(--text-muted);">#APX-001</div>
-          </div>
+          <div class="stat-card"><div class="label">Current Balance</div><div class="value" id="profBalance" style="color:var(--accent-green);">NPR 0.00</div></div>
+          <div class="stat-card"><div class="label">Total Games Played</div><div class="value" id="profGames">0</div></div>
+          <div class="stat-card"><div class="label">Total Wins</div><div class="value" id="profWins" style="color:var(--accent-gold);">0</div></div>
+          <div class="stat-card"><div class="label">User ID</div><div class="value" id="profId" style="font-size:1.2rem;color:var(--text-muted);">#APX-001</div></div>
         </div>
-
         <h3 style="margin-bottom:10px;">Update Profile Details</h3>
         <div style="max-width:400px;display:flex;gap:10px;">
           <input type="text" id="updateNameInput" class="form-control" placeholder="New Display Name" />
@@ -806,10 +424,11 @@
         </div>
       </div>
     </section>
-            </div>
-    <script>
+  </div>
+  <script>
     const MIN_DEPOSIT = 500;
     const ESEWA_QR_SRC = '342.jpg';
+    const ADMIN_EMAIL = 'bhattaram290@gmail.com';
 
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toastContainer');
@@ -824,6 +443,16 @@
       return `NPR ${Number(num || 0).toFixed(2)}`;
     }
 
+    function isAdminUser(user = currentUser) {
+      return Boolean(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
+    }
+
+    function updateAdminUI() {
+      const adminBox = document.getElementById('adminTopupBox');
+      if (!adminBox) return;
+      adminBox.classList.toggle('hidden', !isAdminUser());
+    }
+
     /* ================= USER & AUTH SYSTEM ================= */
     let currentUser = JSON.parse(localStorage.getItem('apex_current_user')) || null;
     let usersDB = JSON.parse(localStorage.getItem('apex_users_db')) || [];
@@ -831,7 +460,7 @@
     function syncDB() {
       localStorage.setItem('apex_users_db', JSON.stringify(usersDB));
       if (currentUser) {
-        const fresh = usersDB.find(u => u.email === currentUser.email);
+        const fresh = usersDB.find(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
         if (fresh) currentUser = fresh;
         localStorage.setItem('apex_current_user', JSON.stringify(currentUser));
       }
@@ -840,13 +469,14 @@
 
     function saveUser() {
       if (!currentUser) return;
-      const idx = usersDB.findIndex(u => u.email === currentUser.email);
+      const idx = usersDB.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
       if (idx !== -1) usersDB[idx] = currentUser;
       else usersDB.push(currentUser);
       syncDB();
     }
 
     function updateAllUI() {
+      updateAdminUI();
       if (!currentUser) return;
       const bal = fmtNPR(currentUser.balance);
       document.getElementById('headerBalance').textContent = bal;
@@ -883,15 +513,11 @@
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value;
       if (pass.length < 4) { authError.textContent = 'Password must be at least 4 characters.'; return; }
-      if (usersDB.some(u => u.email === email)) { authError.textContent = 'Account already exists. Please Login.'; return; }
+      if (usersDB.some(u => u.email.toLowerCase() === email)) { authError.textContent = 'Account already exists. Please Login.'; return; }
 
       const newUser = {
         id: '#APX-' + Math.floor(1000 + Math.random() * 9000),
-        name, email, pass,
-        balance: 0.00,
-        gamesPlayed: 0,
-        wins: 0,
-        transactions: []
+        name, email, pass, balance: 0.00, gamesPlayed: 0, wins: 0, transactions: []
       };
       usersDB.push(newUser);
       currentUser = newUser;
@@ -904,7 +530,7 @@
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value;
-      const found = usersDB.find(u => u.email === email && u.pass === pass);
+      const found = usersDB.find(u => u.email.toLowerCase() === email && u.pass === pass);
       if (!found) { authError.textContent = 'Invalid email or password.'; return; }
       currentUser = found;
       saveUser();
@@ -927,6 +553,7 @@
     function logout() {
       currentUser = null;
       localStorage.removeItem('apex_current_user');
+      updateAdminUI();
       document.getElementById('mainApp').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -939,20 +566,22 @@
       document.getElementById('updateNameInput').value = '';
       showToast('Profile name updated!');
     }
-
     /* ================= NAVIGATION ================= */
     function switchPage(pageName) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
       document.getElementById(`page-${pageName}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.page === pageName);
-      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
       if (pageName === 'crash') resizeCanvas();
-      if (pageName === 'wallet') updateQrVisibility();
+      if (pageName === 'wallet') {
+        updateQrVisibility();
+        updateAdminUI();
+      }
     }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchPage(btn.dataset.page));
-    })/* ================= WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ================= */
+    });
+
+    /* ================= WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ================= */
     let walletMode = 'deposit';
     let selectedMethod = 'eSewa';
 
@@ -960,11 +589,8 @@
       const qrBox = document.getElementById('esewaQrBox');
       const qrImg = document.getElementById('esewaQrImg');
       if (!qrBox || !qrImg) return;
-      if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) {
-        qrImg.setAttribute('src', ESEWA_QR_SRC);
-      }
-      const showQr = (walletMode === 'deposit' && selectedMethod === 'eSewa');
-      qrBox.classList.toggle('show', showQr);
+      if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) qrImg.setAttribute('src', ESEWA_QR_SRC);
+      qrBox.classList.toggle('show', walletMode === 'deposit' && selectedMethod === 'eSewa');
     }
 
     function switchWalletTab(mode) {
@@ -1001,10 +627,7 @@
       if (isNaN(amt) || amt <= 0) { showToast('Enter a valid amount.', 'error'); return; }
 
       if (walletMode === 'deposit') {
-        if (amt < MIN_DEPOSIT) {
-          showToast(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`, 'error');
-          return;
-        }
+        if (amt < MIN_DEPOSIT) { showToast(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`, 'error'); return; }
         currentUser.balance += amt;
         currentUser.transactions.unshift({ type: 'Deposit', method: selectedMethod, amount: amt, status: 'Completed' });
         showToast(`Deposited ${fmtNPR(amt)} via ${selectedMethod}!`);
@@ -1018,17 +641,16 @@
     }
 
     function manualTopupUser() {
+      if (!isAdminUser()) {
+        updateAdminUI();
+        showToast('Access denied: only bhattaram290@gmail.com can add user balance.', 'error');
+        return;
+      }
       const targetEmail = document.getElementById('topupEmail').value.trim().toLowerCase();
       const amt = parseFloat(document.getElementById('topupAmount').value);
-      if (!targetEmail || isNaN(amt) || amt <= 0) {
-        showToast('Enter valid user email and positive amount.', 'error');
-        return;
-      }
-      const targetUser = usersDB.find(u => u.email === targetEmail);
-      if (!targetUser) {
-        showToast('User not found with that email.', 'error');
-        return;
-      }
+      if (!targetEmail || isNaN(amt) || amt <= 0) { showToast('Enter valid user email and positive amount.', 'error'); return; }
+      const targetUser = usersDB.find(u => u.email.toLowerCase() === targetEmail);
+      if (!targetUser) { showToast('User not found with that email.', 'error'); return; }
       targetUser.balance = Number(targetUser.balance || 0) + amt;
       targetUser.transactions = targetUser.transactions || [];
       targetUser.transactions.unshift({ type: 'Top-Up', method: 'Admin/QR', amount: amt, status: 'Approved' });
@@ -1052,7 +674,6 @@
         </tr>
       `).join('');
     }
-
     /* ================= CAR RACING GAME ================= */
     let selectedCar = 0;
     let racing = false;
@@ -1070,10 +691,7 @@
         return;
       }
       const bet = parseFloat(document.getElementById('raceBetInput').value);
-      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) {
-        showToast('Invalid bet or insufficient balance!', 'error');
-        return;
-      }
+      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
 
       racing = true;
       currentUser.balance -= bet;
@@ -1095,7 +713,6 @@
           pos[i] += 8 + Math.random() * 24;
           document.getElementById(`car${i}`).style.left = Math.min(pos[i], trackWidth) + 'px';
         }
-
         const winner = pos.findIndex(p => p >= trackWidth);
         if (winner !== -1) {
           clearInterval(interval);
@@ -1115,8 +732,8 @@
           saveUser();
         }
       }, 100);
-      };
-      /* ================= ROCKET CRASH GAME ================= */
+    }
+    /* ================= ROCKET CRASH GAME ================= */
     let crashInitialized = false;
     let gameState = 'WAITING';
     let multiplier = 1.00;
@@ -1185,8 +802,8 @@
         list.innerHTML += `<div class="feed-row ${p.cashedOut ? 'won' : ''}"><span style="color:var(--text-muted);">${p.name}</span><span>${fmtNPR(p.bet)}</span><span style="color:var(--accent-green);font-weight:700;">${p.cashedOut ? p.target.toFixed(2)+'x' : '-'}</span></div>`;
       });
     }
-
-    function updateCrashBtn() {
+    
+  function updateCrashBtn() {
       if (gameState === 'WAITING') {
         crashBtn.textContent = hasPlacedBet ? `BET PLACED (${fmtNPR(currentBetAmount)})` : 'PLACE BET';
         crashBtn.className = 'btn-action ' + (hasPlacedBet ? 'btn-wait' : 'btn-bet');
@@ -1234,18 +851,11 @@
 
     function startWaitingPhase() {
       gameState = 'WAITING';
-      multiplier = 1.00;
-      waitTimer = 5.0;
-      hasPlacedBet = false;
-      hasCashedOut = false;
-      currentBetAmount = 0;
-
+      multiplier = 1.00; waitTimer = 5.0; hasPlacedBet = false; hasCashedOut = false; currentBetAmount = 0;
       document.getElementById('multiplierDisplay').textContent = '1.00x';
       document.getElementById('multiplierDisplay').style.color = 'var(--accent-blue)';
       document.getElementById('statusText').style.color = 'var(--accent-blue)';
-      spawnBots();
-      updateCrashBtn();
-      drawGraph(1, false);
+      spawnBots(); updateCrashBtn(); drawGraph(1, false);
 
       let last = performance.now();
       function loop(now) {
@@ -1269,32 +879,25 @@
       function loop(now) {
         multiplier = Math.exp(0.18 * ((now - roundStartTime) / 1000));
         if (multiplier >= crashPoint) {
-          multiplier = crashPoint;
-          gameState = 'CRASHED';
+          multiplier = crashPoint; gameState = 'CRASHED';
           document.getElementById('multiplierDisplay').textContent = crashPoint.toFixed(2) + 'x';
           document.getElementById('multiplierDisplay').style.color = 'var(--accent-red)';
           document.getElementById('statusText').textContent = 'CRASHED!';
           document.getElementById('statusText').style.color = 'var(--accent-red)';
-          history.unshift(crashPoint);
-          renderHistory();
-          drawGraph(crashPoint, true);
-          updateCrashBtn();
+          history.unshift(crashPoint); renderHistory(); drawGraph(crashPoint, true); updateCrashBtn();
           setTimeout(startWaitingPhase, 3000);
           return;
         }
         const auto = parseFloat(document.getElementById('autoCashoutInput').value);
         if (hasPlacedBet && !hasCashedOut && !isNaN(auto) && multiplier >= auto) cashOut();
-
         livePlayers.forEach(p => { if (!p.cashedOut && multiplier >= p.target) p.cashedOut = true; });
         renderFeed();
         document.getElementById('multiplierDisplay').textContent = multiplier.toFixed(2) + 'x';
-        drawGraph(multiplier, false);
-        updateCrashBtn();
+        drawGraph(multiplier, false); updateCrashBtn();
         requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
     }
-
     function cashOut() {
       if (!hasPlacedBet || hasCashedOut || gameState !== 'RUNNING') return;
       hasCashedOut = true;
@@ -1330,8 +933,8 @@
       }
     };
 
+    updateAdminUI();
     if (currentUser) enterApp();
   </script>
 </body>
 </html>
-    
