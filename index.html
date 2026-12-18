@@ -181,15 +181,16 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "apex-trader-40bbb.firebaseapp.com",
-        projectId: "apex-trader-40bbb",
-        storageBucket: "apex-trader-40bbb.appspot.com",
-        messagingSenderId: "540308402174",
-        appId: "1:540308402174:web:e5535560877f827011d61e"
-    };
+    
+const firebaseConfig = {
+  apiKey: "AIzaSyAix3TMiHCDkhraDZWAGlGooi6oJi0Zv0Q",
+  authDomain: "apex-trader-40ba8.firebaseapp.com",
+  projectId: "apex-trader-40ba8",
+  storageBucket: "apex-trader-40ba8.firebasestorage.app",
+  messagingSenderId: "540308402174",
+  appId: "1:540308402174:web:8089e02583e51ff0045aaf",
+  measurementId: "G-J5S30TRZKH"
+};
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
