@@ -14,137 +14,60 @@
       --text-main: #f0f4f8;
       --text-muted: #8b9bb4;
       --accent-green: #00e676;
-      --accent-green-dark: #00b85c;
       --accent-red: #ff3d57;
       --accent-blue: #2979ff;
       --accent-gold: #ffc400;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
     .hidden { display: none !important; }
-    /* ---------- TOAST NOTIFICATIONS ---------- */
-    #toastContainer {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 340px;
-    }
-    .toast {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent-green);
-      color: var(--text-main);
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    }
+
+    #toastContainer { position: fixed; top: 18px; right: 18px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent-green); padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
     .toast.error { border-left-color: var(--accent-red); }
     .toast.info { border-left-color: var(--accent-blue); }
 
-    /* ---------- AUTH PAGE (LOGIN / REGISTER) ---------- */
-    #authScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top right, #1a2639 0%, #0b0e14 60%);
-    }
-    .auth-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
+    #authScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at top right, #1a2639 0%, #0b0e14 60%); }
+    .auth-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 420px; }
     .auth-logo { text-align: center; font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
     .auth-logo span { color: var(--accent-green); }
     .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-input);
-      border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--border);
-    }
-    .auth-tab {
-      background: transparent; border: none; color: var(--text-muted);
-      padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-input); border-radius: 10px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--border); }
+    .auth-tab { background: transparent; border: none; color: var(--text-muted); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .auth-tab.active { background: var(--bg-card); color: var(--text-main); }
+
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
-    .form-control {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-      color: var(--text-main); padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; outline: none;
-    }
+    .form-control { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 12px 14px; border-radius: 8px; font-size: 0.95rem; outline: none; }
     .form-control:focus { border-color: var(--accent-green); }
-    .btn-primary {
-      width: 100%; background: var(--accent-green); color: #000; border: none;
-      padding: 13px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.15s;
-    }
-    .btn-primary:hover { background: #33eb91; }
+
+    .btn-primary { width: 100%; background: var(--accent-green); color: #000; border: none; padding: 13px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .auth-error { color: var(--accent-red); font-size: 0.85rem; margin-bottom: 12px; text-align: center; min-height: 18px; }
 
-    /* ---------- HEADER & NAVIGATION ---------- */
-    header {
-      background: var(--bg-panel); border-bottom: 1px solid var(--border);
-      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    .brand { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.3rem; font-weight: 800; }
     .brand span { color: var(--accent-green); }
     .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-    .nav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--text-muted);
-      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s;
-    }
-    .nav-btn:hover { color: var(--text-main); background: var(--bg-card); }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .nav-btn.active { background: rgba(0, 230, 118, 0.12); color: var(--accent-green); border-color: rgba(0, 230, 118, 0.3); }
     .header-right { display: flex; align-items: center; gap: 12px; }
-    .balance-pill {
-      background: var(--bg-input); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 8px;
-    }
-    .balance-pill span { color: var(--accent-green); font-size: 1.05rem; }
-    .btn-small {
-      background: var(--accent-blue); color: #fff; border: none;
-      padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
-    }
+    .balance-pill { background: var(--bg-input); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; font-weight: 700; }
+    .balance-pill span { color: var(--accent-green); }
+    .btn-small { background: var(--accent-blue); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
 
-    /* ---------- PAGES & CRASH ---------- */
     .page-view { flex: 1; padding: 20px 24px; max-width: 1500px; width: 100%; margin: 0 auto; }
     .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    .history-bar {
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; align-items: center; margin-bottom: 16px;
-    }
+
+    .history-bar { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px; display: flex; gap: 8px; overflow-x: auto; align-items: center; margin-bottom: 16px; }
     .pill { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
     .pill-low { background: rgba(255, 61, 87, 0.15); color: #ff6b81; }
     .pill-mid { background: rgba(41, 121, 255, 0.15); color: #5c9eff; }
     .pill-high { background: rgba(0, 230, 118, 0.15); color: #00e676; }
+
     .crash-grid { display: grid; grid-template-columns: 300px 1fr 270px; gap: 16px; }
     .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .btn-quick { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 6px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn-quick:hover { color: #fff; background: var(--bg-card); }
     .btn-action { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 800; cursor: pointer; margin-top: 12px; }
     .btn-bet { background: var(--accent-green); color: #000; }
     .btn-cashout { background: var(--accent-gold); color: #000; }
@@ -153,66 +76,130 @@
     canvas { width: 100%; height: 100%; display: block; }
     .canvas-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
     .mult-text { font-size: 4.2rem; font-weight: 800; line-height: 1; }
-    .status-text { font-size: 1.1rem; font-weight: 700; margin-top: 8px; letter-spacing: 1px; }
+    .status-text { font-size: 1.1rem; font-weight: 700; margin-top: 8px; }
     .feed-list { display: flex; flex-direction: column; gap: 6px; max-height: 390px; overflow-y: auto; margin-top: 10px; }
     .feed-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px; background: var(--bg-input); border-radius: 6px; }
     .feed-row.won { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.3); }
 
-    /* ---------- CAR RACING GAME ---------- */
     .race-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
     .car-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .car-option { background: var(--bg-input); border: 2px solid var(--border); border-radius: 10px; padding: 12px 6px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .car-option { background: var(--bg-input); border: 2px solid var(--border); border-radius: 10px; padding: 12px 6px; text-align: center; cursor: pointer; }
     .car-option.selected { border-color: var(--accent-green); background: rgba(0, 230, 118, 0.1); }
     .car-option .emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
     .car-option .name { font-size: 0.8rem; font-weight: 700; }
-    .track-container { background: #141922; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
-    .lane {
-      background: #222938; height: 64px; border-radius: 10px; position: relative; display: flex; align-items: center;
-      border-left: 6px solid var(--accent-blue); border-right: 10px repeating-linear-gradient(45deg, #fff, #fff 6px, #000 6px, #000 12px); overflow: hidden;
-    }
+    .track-container { background: #141922; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .lane { background: #222938; height: 64px; border-radius: 10px; position: relative; display: flex; align-items: center; border-left: 6px solid var(--accent-blue); border-right: 10px repeating-linear-gradient(45deg, #fff, #fff 6px, #000 6px, #000 12px); overflow: hidden; }
     .lane-label { position: absolute; left: 12px; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; }
     .racer { position: absolute; left: 10px; font-size: 2.3rem; transition: left 0.12s linear; transform: scaleX(-1); z-index: 2; }
     .race-result { text-align: center; font-size: 1.25rem; font-weight: 800; min-height: 30px; }
+
+    .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .method-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .method-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .method-btn.active { border-color: var(--accent-green); color: var(--accent-green); background: rgba(0, 230, 118, 0.08); }
+    .qr-box { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; text-align: center; }
+    .qr-box.show { display: block; }
+    .qr-box img { max-width: 210px; width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; margin: 8px auto; display: block; }
+    .qr-meta { font-size: 0.85rem; color: var(--text-muted); }
+    .qr-meta strong { color: var(--text-main); }
+
+    .admin-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .admin-row { display: grid; grid-template-columns: 1.3fr 0.8fr auto; gap: 8px; margin-top: 8px; }
+    .tx-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    .tx-table th, .tx-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .tx-table th { color: var(--text-muted); }
+
+    .profile-header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .avatar { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #000; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-card .label { color: var(--text-muted); font-size: 0.85rem; }
+    .stat-card .value { font-size: 1.6rem; font-weight: 800; margin-top: 6px; }
+
+    @media (max-width: 1024px) {
+      .crash-grid, .race-grid, .wallet-grid { grid-template-columns: 1fr; }
+      .canvas-box { min-height: 320px; order: -1; }
+      .admin-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<!-- ================= MAIN APP ================= -->
+<body>
+  <div id="toastContainer"></div>
+
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-logo">🚀 <span>APEX</span>TRADE</div>
+      <div class="auth-sub">Pro Trading & Gaming Platform</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" type="button">Login</button>
+        <button class="auth-tab" id="tabRegister" type="button">Register</button>
+      </div>
+      <div class="auth-error" id="authError"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" id="loginPass" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-primary">LOGIN TO ACCOUNT</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" id="regName" placeholder="e.g. Rajesh Thapa" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" class="form-control" id="regPass" placeholder="Min 4 characters" required />
+        </div>
+        <button type="submit" class="btn-primary">CREATE FREE ACCOUNT</button>
+      </form>
+    </div>
+  </div>
+
   <div id="mainApp" class="hidden">
     <header>
       <div class="brand">🚀 <span>APEX</span>TRADE</div>
       <nav class="nav-links">
-        <button class="nav-btn active" data-page="crash">🚀 Rocket Crash</button>
-        <button class="nav-btn" data-page="racing">🏎️ Car Racing</button>
-        <button class="nav-btn" data-page="wallet">💰 Deposit / Withdraw</button>
-        <button class="nav-btn" data-page="profile">👤 Profile</button>
+        <button class="nav-btn active" data-page="crash" type="button">🚀 Rocket Crash</button>
+        <button class="nav-btn" data-page="racing" type="button">🏎️ Car Racing</button>
+        <button class="nav-btn" data-page="wallet" type="button">💰 Deposit / Withdraw</button>
+        <button class="nav-btn" data-page="profile" type="button">👤 Profile</button>
       </nav>
       <div class="header-right">
         <div class="balance-pill">Wallet: <span id="headerBalance">NPR 0.00</span></div>
-        <button class="btn-small" onclick="switchPage('wallet')">+ Deposit</button>
+        <button class="btn-small" type="button" onclick="switchPage('wallet')">+ Deposit</button>
       </div>
     </header>
 
-    <!-- PAGE 1: ROCKET CRASH -->
     <section id="page-crash" class="page-view">
-      <div class="history-bar" id="historyBar">
-        <span style="color:var(--text-muted);font-size:0.85rem;margin-right:4px;">History:</span>
-      </div>
+      <div class="history-bar" id="historyBar"></div>
       <div class="crash-grid">
         <div class="panel">
           <div class="form-group">
             <label>Bet Amount (NPR)</label>
             <input type="number" id="betInput" class="form-control" value="50" min="1" />
             <div class="quick-grid">
-              <button class="btn-quick" onclick="modBet('half')">½</button>
-              <button class="btn-quick" onclick="modBet('double')">2x</button>
-              <button class="btn-quick" onclick="modBet(100)">100</button>
-              <button class="btn-quick" onclick="modBet(500)">500</button>
+              <button class="btn-quick" type="button" onclick="modBet('half')">½</button>
+              <button class="btn-quick" type="button" onclick="modBet('double')">2x</button>
+              <button class="btn-quick" type="button" onclick="modBet(100)">100</button>
+              <button class="btn-quick" type="button" onclick="modBet(500)">500</button>
             </div>
           </div>
           <div class="form-group">
             <label>Auto Cashout (x)</label>
             <input type="number" id="autoCashoutInput" class="form-control" placeholder="Off (e.g. 2.00)" step="0.1" min="1.05" />
           </div>
-          <button id="crashActionBtn" class="btn-action btn-bet">PLACE BET</button>
+          <button id="crashActionBtn" class="btn-action btn-bet" type="button">PLACE BET</button>
           <div style="margin-top:16px;font-size:0.85rem;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;"><span>Active Bet:</span><strong id="statActiveBet" style="color:#fff;">NPR 0.00</strong></div>
             <div style="display:flex;justify-content:space-between;"><span>Potential Payout:</span><strong id="statPayout" style="color:var(--accent-green);">NPR 0.00</strong></div>
@@ -235,12 +222,11 @@
       </div>
     </section>
 
-    <!-- PAGE 2: CAR RACING GAME -->
     <section id="page-racing" class="page-view hidden">
       <div class="race-grid">
         <div class="panel">
           <h3 style="margin-bottom:12px;">🏎️ Turbo Car Racing</h3>
-          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Pick your car and place a bet. Win <strong>2.5x</strong> your bet if your car finishes 1st!</p>
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">Pick your car and place a bet. Win <strong>2.5x</strong> if your car finishes 1st.</p>
           <div class="form-group">
             <label>Select Your Car</label>
             <div class="car-select-grid">
@@ -253,7 +239,7 @@
             <label>Bet Amount (NPR)</label>
             <input type="number" id="raceBetInput" class="form-control" value="50" min="1" />
           </div>
-          <button id="startRaceBtn" class="btn-primary" onclick="startRace()">🏁 START RACE (Win 2.5x)</button>
+          <button id="startRaceBtn" class="btn-primary" type="button" onclick="startRace()">🏁 START RACE (Win 2.5x)</button>
         </div>
         <div class="track-container">
           <div class="race-result" id="raceResult">Choose a car and click Start Race!</div>
@@ -263,25 +249,25 @@
         </div>
       </div>
     </section>
-    <!-- PAGE 3: DEPOSIT / WITHDRAW -->
+
     <section id="page-wallet" class="page-view hidden">
       <div class="wallet-grid">
         <div class="panel">
           <h3 style="margin-bottom:14px;">💳 Wallet Transactions</h3>
           <div class="auth-tabs">
-            <button class="auth-tab active" id="tabDeposit" onclick="switchWalletTab('deposit')">Deposit</button>
-            <button class="auth-tab" id="tabWithdraw" onclick="switchWalletTab('withdraw')">Withdraw</button>
+            <button class="auth-tab active" id="tabDeposit" type="button" onclick="switchWalletTab('deposit')">Deposit</button>
+            <button class="auth-tab" id="tabWithdraw" type="button" onclick="switchWalletTab('withdraw')">Withdraw</button>
           </div>
           <label style="font-size:0.85rem;color:var(--text-muted);display:block;margin-bottom:6px;">Payment Method</label>
           <div class="method-pills">
-            <button class="method-btn active" onclick="selectMethod(this, 'eSewa')">eSewa</button>
-            <button class="method-btn" onclick="selectMethod(this, 'Khalti')">Khalti</button>
-            <button class="method-btn" onclick="selectMethod(this, 'IME Pay')">IME Pay</button>
-            <button class="method-btn" onclick="selectMethod(this, 'Bank')">Bank</button>
+            <button class="method-btn active" type="button" onclick="selectMethod(this, 'eSewa')">eSewa</button>
+            <button class="method-btn" type="button" onclick="selectMethod(this, 'Khalti')">Khalti</button>
+            <button class="method-btn" type="button" onclick="selectMethod(this, 'IME Pay')">IME Pay</button>
+            <button class="method-btn" type="button" onclick="selectMethod(this, 'Bank')">Bank</button>
           </div>
           <div id="esewaQrBox" class="qr-box">
             <div class="qr-meta">Scan to Deposit via eSewa — <strong>Kapil B.k.</strong> (<code>9747904676</code>)</div>
-            <img id="esewaQrImg" src="" alt="eSewa QR Code — Kapil B.k. 9747904676" />
+            <img id="esewaQrImg" src="342.jpg" alt="eSewa QR Code" />
             <div class="qr-meta">Pay at least <strong>NPR 500</strong> and enter your sender ID/number below</div>
           </div>
           <div class="form-group">
@@ -292,16 +278,15 @@
             <label id="walletAmountLabel">Amount (NPR) — Min. NPR 500</label>
             <input type="number" class="form-control" id="walletAmount" value="500" min="500" />
           </div>
-          <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">CONFIRM DEPOSIT</button>
+          <button class="btn-primary" id="walletSubmitBtn" type="button" onclick="processWalletTx()">CONFIRM DEPOSIT</button>
 
-          <!-- Admin-Only Manual Balance Top-Up -->
           <div id="adminTopupBox" class="admin-box hidden">
             <h4 style="margin-bottom:4px;">🛠️ Admin Manual Balance Top-Up</h4>
-            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>bhattaram290@gmail.com</strong> can add balance to any registered user.</p>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Visible only to <strong>bhattaram290@gmail.com</strong> (client-side check).</p>
             <div class="admin-row">
               <input type="email" id="topupEmail" class="form-control" placeholder="User email (e.g. user@mail.com)" />
               <input type="number" id="topupAmount" class="form-control" placeholder="Amount" min="1" />
-              <button class="btn-small" style="padding:0 16px;" onclick="manualTopupUser()">Add Balance</button>
+              <button class="btn-small" type="button" style="padding:0 16px;" onclick="manualTopupUser()">Add Balance</button>
             </div>
           </div>
         </div>
@@ -320,7 +305,6 @@
       </div>
     </section>
 
-    <!-- PAGE 4: PROFILE -->
     <section id="page-profile" class="page-view hidden">
       <div class="panel">
         <div class="profile-header">
@@ -331,7 +315,7 @@
             <span style="display:inline-block;margin-top:6px;background:rgba(0,230,118,0.15);color:var(--accent-green);padding:3px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;">✔ VERIFIED PRO TRADER</span>
           </div>
           <div style="margin-left:auto;">
-            <button class="btn-small" style="background:var(--accent-red);" onclick="logout()">Logout</button>
+            <button class="btn-small" type="button" style="background:var(--accent-red);" onclick="logout()">Logout</button>
           </div>
         </div>
         <div class="stats-grid">
@@ -343,12 +327,12 @@
         <h3 style="margin-bottom:10px;">Update Profile Details</h3>
         <div style="max-width:400px;display:flex;gap:10px;">
           <input type="text" id="updateNameInput" class="form-control" placeholder="New Display Name" />
-          <button class="btn-small" onclick="updateProfileName()">Save</button>
+          <button class="btn-small" type="button" onclick="updateProfileName()">Save</button>
         </div>
       </div>
     </section>
-  </div>
-  <script>
+            </div>
+            <script>
     const MIN_DEPOSIT = 500;
     const ESEWA_QR_SRC = '342.jpg';
     const ADMIN_EMAIL = 'bhattaram290@gmail.com';
@@ -367,18 +351,24 @@
     }
 
     function isAdminUser(user = currentUser) {
-      return Boolean(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
+      return Boolean(user?.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
     }
 
     function updateAdminUI() {
-      const adminBox = document.getElementById('adminTopupBox');
-      if (!adminBox) return;
-      adminBox.classList.toggle('hidden', !isAdminUser());
+      document.getElementById('adminTopupBox')?.classList.toggle('hidden', !isAdminUser());
     }
 
-    /* ================= USER & AUTH SYSTEM ================= */
-    let currentUser = JSON.parse(localStorage.getItem('apex_current_user')) || null;
-    let usersDB = JSON.parse(localStorage.getItem('apex_users_db')) || [];
+    function loadJSON(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let usersDB = loadJSON('apex_users_db', []);
+    let currentUser = loadJSON('apex_current_user', null);
 
     function syncDB() {
       localStorage.setItem('apex_users_db', JSON.stringify(usersDB));
@@ -406,7 +396,7 @@
       document.getElementById('profBalance').textContent = bal;
       document.getElementById('profName').textContent = currentUser.name;
       document.getElementById('profEmail').textContent = currentUser.email;
-      document.getElementById('profAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('profAvatar').textContent = (currentUser.name || 'U').charAt(0).toUpperCase();
       document.getElementById('profGames').textContent = currentUser.gamesPlayed || 0;
       document.getElementById('profWins').textContent = currentUser.wins || 0;
       document.getElementById('profId').textContent = currentUser.id;
@@ -440,13 +430,13 @@
 
       const newUser = {
         id: '#APX-' + Math.floor(1000 + Math.random() * 9000),
-        name, email, pass, balance: 0.00, gamesPlayed: 0, wins: 0, transactions: []
+        name, email, pass, balance: 0, gamesPlayed: 0, wins: 0, transactions: []
       };
       usersDB.push(newUser);
       currentUser = newUser;
       saveUser();
       enterApp();
-      showToast('Account created with NPR 0.00 balance. Deposit at least NPR 500 to play.', 'info');
+      showToast('Account created. Deposit at least NPR 500 to play.', 'info');
     };
 
     loginForm.onsubmit = (e) => {
@@ -483,28 +473,22 @@
 
     function updateProfileName() {
       const val = document.getElementById('updateNameInput').value.trim();
-      if (!val) return;
+      if (!val || !currentUser) return;
       currentUser.name = val;
       saveUser();
       document.getElementById('updateNameInput').value = '';
       showToast('Profile name updated!');
     }
-    /* ================= NAVIGATION ================= */
+
     function switchPage(pageName) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`page-${pageName}`).classList.remove('hidden');
+      document.getElementById(`page-${pageName}`)?.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
       if (pageName === 'crash') resizeCanvas();
-      if (pageName === 'wallet') {
-        updateQrVisibility();
-        updateAdminUI();
-      }
+      if (pageName === 'wallet') { updateQrVisibility(); updateAdminUI(); }
     }
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchPage(btn.dataset.page));
-    });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
 
-    /* ================= WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ================= */
     let walletMode = 'deposit';
     let selectedMethod = 'eSewa';
 
@@ -523,7 +507,6 @@
       document.getElementById('tabDeposit').classList.toggle('active', mode === 'deposit');
       document.getElementById('tabWithdraw').classList.toggle('active', mode === 'withdraw');
       document.getElementById('walletSubmitBtn').textContent = mode === 'deposit' ? 'CONFIRM DEPOSIT' : 'REQUEST WITHDRAW';
-
       if (mode === 'deposit') {
         amtLabel.textContent = `Amount (NPR) — Min. NPR ${MIN_DEPOSIT}`;
         amtInput.min = MIN_DEPOSIT;
@@ -544,13 +527,14 @@
     }
 
     function processWalletTx() {
+      if (!currentUser) return;
       const acc = document.getElementById('walletAccount').value.trim();
       const amt = parseFloat(document.getElementById('walletAmount').value);
-      if (!acc) { showToast(`Please enter your ${selectedMethod} ID/number.`, 'error'); return; }
-      if (isNaN(amt) || amt <= 0) { showToast('Enter a valid amount.', 'error'); return; }
+      if (!acc) { showToast(`Enter your ${selectedMethod} ID/number.`, 'error'); return; }
+      if (!Number.isFinite(amt) || amt <= 0) { showToast('Enter a valid amount.', 'error'); return; }
 
       if (walletMode === 'deposit') {
-        if (amt < MIN_DEPOSIT) { showToast(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`, 'error'); return; }
+        if (amt < MIN_DEPOSIT) { showToast(`Minimum deposit is NPR ${MIN_DEPOSIT}.`, 'error'); return; }
         currentUser.balance += amt;
         currentUser.transactions.unshift({ type: 'Deposit', method: selectedMethod, amount: amt, status: 'Completed' });
         showToast(`Deposited ${fmtNPR(amt)} via ${selectedMethod}!`);
@@ -558,7 +542,7 @@
         if (amt > currentUser.balance) { showToast('Insufficient balance!', 'error'); return; }
         currentUser.balance -= amt;
         currentUser.transactions.unshift({ type: 'Withdraw', method: selectedMethod, amount: amt, status: 'Processed' });
-        showToast(`Withdrawal of ${fmtNPR(amt)} sent to ${selectedMethod} (${acc}).`);
+        showToast(`Withdrawal of ${fmtNPR(amt)} sent to ${selectedMethod}.`);
       }
       saveUser();
     }
@@ -566,25 +550,25 @@
     function manualTopupUser() {
       if (!isAdminUser()) {
         updateAdminUI();
-        showToast('Access denied: only bhattaram290@gmail.com can add user balance.', 'error');
+        showToast('Access denied: only bhattaram290@gmail.com can add balance.', 'error');
         return;
       }
       const targetEmail = document.getElementById('topupEmail').value.trim().toLowerCase();
       const amt = parseFloat(document.getElementById('topupAmount').value);
-      if (!targetEmail || isNaN(amt) || amt <= 0) { showToast('Enter valid user email and positive amount.', 'error'); return; }
+      if (!targetEmail || !Number.isFinite(amt) || amt <= 0) { showToast('Enter valid email and positive amount.', 'error'); return; }
       const targetUser = usersDB.find(u => u.email.toLowerCase() === targetEmail);
-      if (!targetUser) { showToast('User not found with that email.', 'error'); return; }
+      if (!targetUser) { showToast('User not found.', 'error'); return; }
       targetUser.balance = Number(targetUser.balance || 0) + amt;
       targetUser.transactions = targetUser.transactions || [];
       targetUser.transactions.unshift({ type: 'Top-Up', method: 'Admin/QR', amount: amt, status: 'Approved' });
       syncDB();
       document.getElementById('topupAmount').value = '';
-      showToast(`Added ${fmtNPR(amt)} to ${targetUser.email}. New balance: ${fmtNPR(targetUser.balance)}`);
+      showToast(`Added ${fmtNPR(amt)} to ${targetUser.email}.`);
     }
 
     function renderTxHistory() {
       const tbody = document.getElementById('txHistoryBody');
-      if (!currentUser.transactions || currentUser.transactions.length === 0) {
+      if (!currentUser?.transactions?.length) {
         tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>';
         return;
       }
@@ -596,11 +580,7 @@
           <td style="color:var(--text-muted);">${tx.status}</td>
         </tr>
       `).join('');
-    }
-    /* ================= CAR RACING GAME ================= */
-    let selectedCar = 0;
-    let racing = false;
-
+    }let selectedCar = 0, racing = false;
     function selectCar(idx) {
       if (racing) return;
       selectedCar = idx;
@@ -608,14 +588,9 @@
     }
 
     function startRace() {
-      if (racing) return;
-      if (!currentUser || currentUser.balance <= 0) {
-        showToast(`Your balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
-        return;
-      }
+      if (racing || !currentUser) return;
       const bet = parseFloat(document.getElementById('raceBetInput').value);
-      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
-
+      if (!Number.isFinite(bet) || bet <= 0 || bet > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
       racing = true;
       currentUser.balance -= bet;
       currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
@@ -647,29 +622,19 @@
             currentUser.wins = (currentUser.wins || 0) + 1;
             resultEl.style.color = 'var(--accent-green)';
             resultEl.textContent = `🏆 YOU WON! ${names[winner]} finished 1st (+${fmtNPR(winAmt)})`;
-            showToast(`Won ${fmtNPR(winAmt)} in Car Racing!`);
           } else {
             resultEl.style.color = 'var(--accent-red)';
-            resultEl.textContent = `❌ ${names[winner]} won. Better luck next race!`;
+            resultEl.textContent = `❌ ${names[winner]} won.`;
           }
           saveUser();
         }
       }, 100);
     }
-    /* ================= ROCKET CRASH GAME ================= */
-    let crashInitialized = false;
-    let gameState = 'WAITING';
-    let multiplier = 1.00;
-    let crashPoint = 1.00;
-    let waitTimer = 5.0;
-    let roundStartTime = 0;
-    let hasPlacedBet = false;
-    let hasCashedOut = false;
-    let currentBetAmount = 0;
-    let history = [1.45, 2.81, 1.05, 5.20, 1.92, 3.14];
-    let livePlayers = [];
-    const botNames = ['Trader_NP', 'Sagar_X', 'Alex99', 'RocketMan', 'Maya_FX', 'Kiran_PRO'];
 
+    let crashInitialized = false, gameState = 'WAITING', multiplier = 1, crashPoint = 1, waitTimer = 5, roundStartTime = 0;
+    let hasPlacedBet = false, hasCashedOut = false, currentBetAmount = 0;
+    let history = [1.45, 2.81, 1.05, 5.20, 1.92, 3.14], livePlayers = [];
+    const botNames = ['Trader_NP', 'Sagar_X', 'Alex99', 'RocketMan', 'Maya_FX', 'Kiran_PRO'];
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const crashBtn = document.getElementById('crashActionBtn');
@@ -683,10 +648,10 @@
 
     function modBet(val) {
       const inp = document.getElementById('betInput');
-      let cur = parseFloat(inp.value) || 0;
+      const cur = parseFloat(inp.value) || 0;
       const maxBal = currentUser ? currentUser.balance : 0;
-      if (val === 'half') inp.value = Math.max(1, (cur / 2).toFixed(0));
-      else if (val === 'double') inp.value = Math.max(1, Math.min(maxBal, (cur * 2)).toFixed(0));
+      if (val === 'half') inp.value = Math.max(1, Math.floor(cur / 2));
+      else if (val === 'double') inp.value = Math.max(1, Math.min(maxBal, Math.floor(cur * 2)));
       else inp.value = val;
     }
 
@@ -702,15 +667,12 @@
     }
 
     function spawnBots() {
-      livePlayers = [];
-      for (let i = 0; i < 7; i++) {
-        livePlayers.push({
-          name: botNames[i % botNames.length] + (10 + i),
-          bet: [50, 100, 200, 500][i % 4],
-          target: +(1.2 + Math.random() * 4).toFixed(2),
-          cashedOut: false
-        });
-      }
+      livePlayers = Array.from({ length: 7 }, (_, i) => ({
+        name: botNames[i % botNames.length] + (10 + i),
+        bet: [50, 100, 200, 500][i % 4],
+        target: +(1.2 + Math.random() * 4).toFixed(2),
+        cashedOut: false
+      }));
       renderFeed();
     }
 
@@ -725,6 +687,7 @@
         list.innerHTML += `<div class="feed-row ${p.cashedOut ? 'won' : ''}"><span style="color:var(--text-muted);">${p.name}</span><span>${fmtNPR(p.bet)}</span><span style="color:var(--accent-green);font-weight:700;">${p.cashedOut ? p.target.toFixed(2)+'x' : '-'}</span></div>`;
       });
     }
+
     function updateCrashBtn() {
       if (gameState === 'WAITING') {
         crashBtn.textContent = hasPlacedBet ? `BET PLACED (${fmtNPR(currentBetAmount)})` : 'PLACE BET';
@@ -753,18 +716,14 @@
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
       if (gameState === 'WAITING') return;
-      const pad = 40;
-      const prog = Math.min((mult - 1) / 5, 1);
-      const ex = pad + prog * (w - pad * 2);
-      const ey = h - pad - Math.pow(prog, 1.35) * (h - pad * 2);
-
+      const pad = 40, prog = Math.min((mult - 1) / 5, 1);
+      const ex = pad + prog * (w - pad * 2), ey = h - pad - Math.pow(prog, 1.35) * (h - pad * 2);
       ctx.beginPath();
       ctx.moveTo(pad, h - pad);
       ctx.quadraticCurveTo(pad + (ex - pad) * 0.6, h - pad, ex, ey);
       ctx.strokeStyle = crashed ? '#ff3d57' : '#00e676';
       ctx.lineWidth = 4;
       ctx.stroke();
-
       ctx.beginPath();
       ctx.arc(ex, ey, 7, 0, Math.PI * 2);
       ctx.fillStyle = crashed ? '#ff3d57' : '#fff';
@@ -772,17 +731,14 @@
     }
 
     function startWaitingPhase() {
-      gameState = 'WAITING';
-      multiplier = 1.00; waitTimer = 5.0; hasPlacedBet = false; hasCashedOut = false; currentBetAmount = 0;
+      gameState = 'WAITING'; multiplier = 1; waitTimer = 5; hasPlacedBet = false; hasCashedOut = false; currentBetAmount = 0;
       document.getElementById('multiplierDisplay').textContent = '1.00x';
       document.getElementById('multiplierDisplay').style.color = 'var(--accent-blue)';
       document.getElementById('statusText').style.color = 'var(--accent-blue)';
       spawnBots(); updateCrashBtn(); drawGraph(1, false);
-
       let last = performance.now();
       function loop(now) {
-        waitTimer -= (now - last) / 1000;
-        last = now;
+        waitTimer -= (now - last) / 1000; last = now;
         if (waitTimer <= 0) { startRunningPhase(); return; }
         document.getElementById('statusText').textContent = `Next round in ${waitTimer.toFixed(1)}s`;
         requestAnimationFrame(loop);
@@ -793,11 +749,10 @@
     function startRunningPhase() {
       gameState = 'RUNNING';
       const r = Math.random();
-      crashPoint = r < 0.03 ? 1.00 : Math.min(Math.max(1.01, 0.99 / (1 - r)), 50);
+      crashPoint = r < 0.03 ? 1 : Math.min(Math.max(1.01, 0.99 / (1 - r)), 50);
       roundStartTime = performance.now();
       document.getElementById('multiplierDisplay').style.color = '#fff';
       document.getElementById('statusText').textContent = 'In Flight...';
-
       function loop(now) {
         multiplier = Math.exp(0.18 * ((now - roundStartTime) / 1000));
         if (multiplier >= crashPoint) {
@@ -811,7 +766,7 @@
           return;
         }
         const auto = parseFloat(document.getElementById('autoCashoutInput').value);
-        if (hasPlacedBet && !hasCashedOut && !isNaN(auto) && multiplier >= auto) cashOut();
+        if (hasPlacedBet && !hasCashedOut && Number.isFinite(auto) && multiplier >= auto) cashOut();
         livePlayers.forEach(p => { if (!p.cashedOut && multiplier >= p.target) p.cashedOut = true; });
         renderFeed();
         document.getElementById('multiplierDisplay').textContent = multiplier.toFixed(2) + 'x';
@@ -820,36 +775,27 @@
       }
       requestAnimationFrame(loop);
     }
+
     function cashOut() {
-      if (!hasPlacedBet || hasCashedOut || gameState !== 'RUNNING') return;
+      if (!hasPlacedBet || hasCashedOut || gameState !== 'RUNNING' || !currentUser) return;
       hasCashedOut = true;
       const payout = currentBetAmount * multiplier;
       currentUser.balance += payout;
       currentUser.wins = (currentUser.wins || 0) + 1;
       saveUser();
-      updateCrashBtn();
-      renderFeed();
+      updateCrashBtn(); renderFeed();
       showToast(`Cashed out ${fmtNPR(payout)} at ${multiplier.toFixed(2)}x!`);
     }
 
     crashBtn.onclick = () => {
+      if (!currentUser) return;
       if (gameState === 'WAITING' && !hasPlacedBet) {
-        if (!currentUser || currentUser.balance <= 0) {
-          showToast(`Balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
-          return;
-        }
         const amt = parseFloat(document.getElementById('betInput').value);
-        if (isNaN(amt) || amt <= 0 || amt > currentUser.balance) {
-          showToast('Invalid bet or insufficient balance!', 'error');
-          return;
-        }
+        if (!Number.isFinite(amt) || amt <= 0 || amt > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
         currentUser.balance -= amt;
         currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
-        currentBetAmount = amt;
-        hasPlacedBet = true;
-        saveUser();
-        updateCrashBtn();
-        renderFeed();
+        currentBetAmount = amt; hasPlacedBet = true;
+        saveUser(); updateCrashBtn(); renderFeed();
       } else if (gameState === 'RUNNING' && hasPlacedBet && !hasCashedOut) {
         cashOut();
       }
@@ -860,3 +806,4 @@
   </script>
 </body>
 </html>
+              
