@@ -486,7 +486,7 @@
     </section>
   </div>
 
-  <!-- Firebase JS SDK v9 (compat only - single clean setup) -->
+  <!-- Firebase JS SDK v9 (compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -518,6 +518,12 @@
     let unsubscribeUserDoc = null;
     let unsubscribePendingDeposits = null;
     let unsubscribeWithdrawals = null;
+
+    // Crash game shared refs (declared early so enterApp() never throws)
+    var crashInitialized = false;
+    var canvas = document.getElementById('gameCanvas');
+    var ctx = canvas ? canvas.getContext('2d') : null;
+    var crashBtn = document.getElementById('crashActionBtn');
 
     function normalizeEmail(email) {
       return (email || '').trim().toLowerCase();
@@ -606,8 +612,7 @@
           console.error('Pending deposits listener error:', err);
         });
     }
-
-    function startListeningWithdrawals() {
+          function startListeningWithdrawals() {
       if (unsubscribeWithdrawals) {
         unsubscribeWithdrawals();
         unsubscribeWithdrawals = null;
@@ -642,7 +647,8 @@
           console.error('Withdrawals listener error:', err);
         });
     }
-          function updateAdminUI() {
+
+    function updateAdminUI() {
       const adminBox = document.getElementById('adminTopupBox');
       if (!adminBox) return;
       const admin = isAdminUser();
@@ -851,6 +857,227 @@
         showToast(err.message || 'Failed to update name.', 'error');
       }
         }
+          /* ================= NAVIGATION ================= */
+    function switchPage(pageName) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${pageName}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
+      if (pageName === 'crash') resizeCanvas();
+      if (pageName === 'wallet') {
+        updateQrVisibility();
+        updateAdminUI();
+      }
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+
+    /* ================= WALLET (DEPOSIT + WITHDRAW + ADMIN) ================= */
+    let walletMode = 'deposit';
+    let selectedMethod = 'eSewa';
+
+    function updateQrVisibility() {
+      const qrBox = document.getElementById('esewaQrBox');
+      const qrImg = document.getElementById('esewaQrImg');
+      const refGroup = document.getElementById('txRefGroup');
+      const verifyNote = document.getElementById('depositVerifyNote');
+      if (!qrBox || !qrImg) return;
+      if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) qrImg.setAttribute('src', ESEWA_QR_SRC);
+      const isDeposit = walletMode === 'deposit';
+      qrBox.classList.toggle('show', isDeposit && selectedMethod === 'eSewa');
+      if (refGroup) refGroup.classList.toggle('hidden', !isDeposit);
+      if (verifyNote) verifyNote.classList.toggle('hidden', !isDeposit);
+    }
+
+    function switchWalletTab(mode) {
+      walletMode = mode;
+      const amtInput = document.getElementById('walletAmount');
+      const amtLabel = document.getElementById('walletAmountLabel');
+      document.getElementById('tabDeposit').classList.toggle('active', mode === 'deposit');
+      document.getElementById('tabWithdraw').classList.toggle('active', mode === 'withdraw');
+      document.getElementById('walletSubmitBtn').textContent =
+        mode === 'deposit' ? 'SUBMIT DEPOSIT FOR VERIFICATION' : 'REQUEST WITHDRAW';
+
+      if (mode === 'deposit') {
+        amtLabel.textContent = `Amount (NPR) — Min. NPR ${MIN_DEPOSIT}`;
+        amtInput.min = MIN_DEPOSIT;
+        if (parseFloat(amtInput.value) < MIN_DEPOSIT) amtInput.value = MIN_DEPOSIT;
+      } else {
+        amtLabel.textContent = 'Amount (NPR)';
+        amtInput.min = 1;
+      }
+      updateQrVisibility();
+    }
+
+    function selectMethod(el, name) {
+      selectedMethod = name;
+      document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('walletAccountLabel').textContent = `Your ${name} ID / Account Number`;
+      document.getElementById('walletRefLabel').textContent = `${name} Transaction Code / Ref ID (Required for Deposit)`;
+      updateQrVisibility();
+    }
+
+    function isValidWalletAccount(method, acc) {
+      if (method === 'eSewa' || method === 'Khalti' || method === 'IME Pay') {
+        return /^9[78]\d{8}$/.test(acc);
+      }
+      return acc.length >= 6;
+    }
+
+    function isValidTxCode(method, code) {
+      if (method === 'eSewa') {
+        return /^[A-Z0-9]{6,20}$/.test(code);
+      }
+      return /^[A-Z0-9_-]{6,24}$/.test(code);
+    }
+
+    async function mutateUserBalanceFirestore(email, deltaFn, txEntry) {
+      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        if (!snap.exists) {
+          throw new Error('User not found in Firestore.');
+        }
+        const data = snap.data();
+        const curBal = Number(data.balance || 0);
+        const nextBal = deltaFn(curBal, data);
+        const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
+        const nextTx = txEntry ? [txEntry, ...prevTx].slice(0, 25) : prevTx;
+        tx.set(docRef, {
+          balance: nextBal,
+          transactions: nextTx,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        return nextBal;
+      });
+    }
+
+    async function processWalletTx() {
+      if (!auth.currentUser) return;
+      const acc = document.getElementById('walletAccount').value.trim();
+      const amt = parseFloat(document.getElementById('walletAmount').value);
+      const txRef = normalizeTxRef(document.getElementById('walletTxRef')?.value || '');
+
+      if (!isValidWalletAccount(selectedMethod, acc)) {
+        showToast(`Enter a valid 10-digit ${selectedMethod} number (97/98...) or bank account.`, 'error');
+        return;
+      }
+      if (isNaN(amt) || amt <= 0) {
+        showToast('Enter a valid amount.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('walletSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        const email = normalizeEmail(auth.currentUser.email);
+        const userDoc = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+
+        if (walletMode === 'deposit') {
+          if (amt < MIN_DEPOSIT) {
+            throw new Error(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`);
+          }
+          if (!isValidTxCode(selectedMethod, txRef)) {
+            throw new Error('Enter a valid Transaction Code (6-20 letters/numbers from payment receipt).');
+          }
+
+          const refDoc = db.collection(USED_REFS_COLLECTION).doc(`${selectedMethod}_${txRef}`);
+          const reqDoc = db.collection(DEPOSITS_COLLECTION).doc();
+
+          await db.runTransaction(async (tx) => {
+            const refSnap = await tx.get(refDoc);
+            if (refSnap.exists) {
+              throw new Error('This Transaction Code has already been submitted or used.');
+            }
+            const userSnap = await tx.get(userDoc);
+            if (!userSnap.exists) {
+              throw new Error('User profile not found in Firestore.');
+            }
+
+            tx.set(refDoc, {
+              method: selectedMethod,
+              txRef,
+              email,
+              amount: amt,
+              status: 'pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            tx.set(reqDoc, {
+              email,
+              method: selectedMethod,
+              senderAccount: acc,
+              txRef,
+              amount: amt,
+              status: 'Pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            const data = userSnap.data();
+            const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
+            const pendingEntry = {
+              type: 'Deposit',
+              method: `${selectedMethod} (${txRef})`,
+              amount: amt,
+              status: 'Pending Verify',
+              at: new Date().toISOString()
+            };
+
+            tx.set(userDoc, {
+              transactions: [pendingEntry, ...prevTx].slice(0, 25),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+          });
+
+          document.getElementById('walletTxRef').value = '';
+          showToast(`Deposit request (${txRef}) submitted. Balance credits after admin verification.`, 'info');
+        } else {
+          const withdrawDoc = db.collection(WITHDRAWALS_COLLECTION).doc();
+
+          await db.runTransaction(async (tx) => {
+            const userSnap = await tx.get(userDoc);
+            if (!userSnap.exists) throw new Error('User profile not found in Firestore.');
+            const data = userSnap.data();
+            const curBal = Number(data.balance || 0);
+            if (amt > curBal) throw new Error('Insufficient balance!');
+
+            const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
+            const pendingWithdrawEntry = {
+              type: 'Withdraw',
+              method: `${selectedMethod} (${acc})`,
+              amount: amt,
+              status: 'Pending',
+              at: new Date().toISOString()
+            };
+
+            tx.set(userDoc, {
+              balance: curBal - amt,
+              transactions: [pendingWithdrawEntry, ...prevTx].slice(0, 25),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+
+            tx.set(withdrawDoc, {
+              uid: auth.currentUser.uid,
+              userEmail: email,
+              userPhone: acc,
+              walletType: selectedMethod,
+              recipientNumber: acc,
+              amount: amt,
+              status: 'pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          });
+
+          showToast(`Withdrawal request of ${fmtNPR(amt)} saved to Firebase (${acc}).`);
+        }
+      } catch (err) {
+        showToast(err.message || 'Transaction failed.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+                }
           async function updateWithdrawStatus(withdrawId, status) {
       if (!isAdminUser()) {
         showToast('Only duttbhattram@gmail.com can update withdrawals.', 'error');
@@ -1089,7 +1316,8 @@
       resultEl.textContent = '🚦 Racing in progress...';
 
       let pos = [10, 10, 10];
-      const trackWidth = document.querySelector('.lane').clientWidth - 70;
+      const laneEl = document.querySelector('.lane');
+      const trackWidth = (laneEl ? laneEl.clientWidth : 400) - 70;
       const names = ['Red Nitro', 'Blue Apex', 'Gold Fury'];
 
       const interval = setInterval(async () => {
@@ -1117,7 +1345,6 @@
     }
 
     /* ================= ROCKET CRASH GAME ================= */
-    let crashInitialized = false;
     let gameState = 'WAITING';
     let multiplier = 1.00;
     let crashPoint = 1.00;
@@ -1130,12 +1357,8 @@
     let livePlayers = [];
     const botNames = ['Trader_NP', 'Sagar_X', 'Alex99', 'RocketMan', 'Maya_FX', 'Kiran_PRO'];
 
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const crashBtn = document.getElementById('crashActionBtn');
-
     function resizeCanvas() {
-      if (!canvas.parentElement) return;
+      if (!canvas || !canvas.parentElement) return;
       canvas.width = canvas.parentElement.clientWidth || 600;
       canvas.height = canvas.parentElement.clientHeight || 420;
     }
@@ -1187,6 +1410,7 @@
     }
 
     function updateCrashBtn() {
+      if (!crashBtn) return;
       if (gameState === 'WAITING') {
         crashBtn.textContent = hasPlacedBet ? `BET PLACED (${fmtNPR(currentBetAmount)})` : 'PLACE BET';
         crashBtn.className = 'btn-action ' + (hasPlacedBet ? 'btn-wait' : 'btn-bet');
@@ -1211,6 +1435,7 @@
     }
 
     function drawGraph(mult, crashed) {
+      if (!canvas || !ctx) return;
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
       if (gameState === 'WAITING') return;
@@ -1292,30 +1517,32 @@
       showToast(`Cashed out ${fmtNPR(payout)} at ${multiplier.toFixed(2)}x!`);
     }
 
-    crashBtn.onclick = async () => {
-      if (gameState === 'WAITING' && !hasPlacedBet) {
-        if (!currentUser || currentUser.balance <= 0) {
-          showToast(`Balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
-          return;
+    if (crashBtn) {
+      crashBtn.onclick = async () => {
+        if (gameState === 'WAITING' && !hasPlacedBet) {
+          if (!currentUser || currentUser.balance <= 0) {
+            showToast(`Balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
+            return;
+          }
+          const amt = parseFloat(document.getElementById('betInput').value);
+          if (isNaN(amt) || amt <= 0 || amt > currentUser.balance) {
+            showToast('Invalid bet or insufficient balance!', 'error');
+            return;
+          }
+          try {
+            await applyGameResultFirestore(-amt, 1, 0);
+            currentBetAmount = amt;
+            hasPlacedBet = true;
+            updateCrashBtn();
+            renderFeed();
+          } catch (err) {
+            showToast(err.message || 'Failed to place bet.', 'error');
+          }
+        } else if (gameState === 'RUNNING' && hasPlacedBet && !hasCashedOut) {
+          cashOut();
         }
-        const amt = parseFloat(document.getElementById('betInput').value);
-        if (isNaN(amt) || amt <= 0 || amt > currentUser.balance) {
-          showToast('Invalid bet or insufficient balance!', 'error');
-          return;
-        }
-        try {
-          await applyGameResultFirestore(-amt, 1, 0);
-          currentBetAmount = amt;
-          hasPlacedBet = true;
-          updateCrashBtn();
-          renderFeed();
-        } catch (err) {
-          showToast(err.message || 'Failed to place bet.', 'error');
-        }
-      } else if (gameState === 'RUNNING' && hasPlacedBet && !hasCashedOut) {
-        cashOut();
-      }
-    };
+      };
+    }
 
     updateAdminUI();
   </script>
