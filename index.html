@@ -46,7 +46,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 340px;
+      max-width: 360px;
     }
     .toast {
       background: var(--bg-card);
@@ -61,7 +61,8 @@
     }
     .toast.error { border-left-color: var(--accent-red); }
     .toast.info { border-left-color: var(--accent-blue); }
-        /* ---------- AUTH PAGE (LOGIN / REGISTER) ---------- */
+
+    /* ---------- AUTH PAGE (LOGIN / REGISTER) ---------- */
     #authScreen {
       min-height: 100vh;
       display: flex;
@@ -103,6 +104,7 @@
       padding: 13px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.15s;
     }
     .btn-primary:hover { background: #33eb91; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .auth-error { color: var(--accent-red); font-size: 0.85rem; margin-bottom: 12px; text-align: center; min-height: 18px; }
 
     /* ---------- HEADER & NAVIGATION ---------- */
@@ -173,20 +175,47 @@
     .racer { position: absolute; left: 10px; font-size: 2.3rem; transition: left 0.12s linear; transform: scaleX(-1); z-index: 2; }
     .race-result { text-align: center; font-size: 1.25rem; font-weight: 800; min-height: 30px; }
 
-    /* ---------- WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ---------- */
+    /* ---------- WALLET (DEPOSIT / WITHDRAW / ANTI-FAKE / ADMIN TOPUP) ---------- */
     .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .method-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .method-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .method-btn.active { border-color: var(--accent-green); color: var(--accent-green); background: rgba(0, 230, 118, 0.08); }
-    .qr-box { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; text-align: center; }
+    .qr-box { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; text-align: center; }
     .qr-box.show { display: block; }
-    .qr-box img { max-width: 210px; width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 6px; margin: 8px auto; display: block; }
-    .qr-meta { font-size: 0.85rem; color: var(--text-muted); }
+    .qr-box img {
+      max-width: 240px; width: 100%; height: auto; border-radius: 12px;
+      border: 2px solid var(--border); background: #ffffff; padding: 10px; margin: 10px auto; display: block;
+    }
+    .qr-meta { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
     .qr-meta strong { color: var(--text-main); }
+    .display-phone-wrap {
+      background: #0e131b; border: 2px solid var(--accent-green); border-radius: 12px;
+      padding: 14px; margin: 12px 0; text-align: center;
+    }
+    .display-phone {
+      font-size: 2.3rem; font-weight: 900; color: var(--accent-gold);
+      letter-spacing: 2.5px; line-height: 1.15; user-select: all;
+    }
+    .copy-phone-btn {
+      margin-top: 10px; background: var(--accent-gold); color: #000; border: none;
+      padding: 9px 18px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+    .copy-phone-btn:hover { filter: brightness(1.08); }
+    .verify-note {
+      background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.35);
+      color: #ffd54f; padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 14px; line-height: 1.45;
+    }
     .admin-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
     .admin-row { display: grid; grid-template-columns: 1.3fr 0.8fr auto; gap: 8px; margin-top: 8px; }
-    .tx-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
-    .tx-table th, .tx-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    .pending-card {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .pending-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-approve { background: var(--accent-green); color: #000; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 0.82rem; }
+    .btn-reject { background: var(--accent-red); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 0.82rem; }
+    .tx-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+    .tx-table th, .tx-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
     .tx-table th { color: var(--text-muted); font-weight: 600; }
 
     /* ---------- PROFILE PAGE ---------- */
@@ -204,13 +233,13 @@
       .crash-grid, .race-grid, .wallet-grid { grid-template-columns: 1fr; }
       .canvas-box { min-height: 320px; order: -1; }
       .admin-row { grid-template-columns: 1fr; }
+      .display-phone { font-size: 1.85rem; letter-spacing: 1.5px; }
     }
   </style>
 </head>
 <body>
-    <div id="toastContainer"></div>
-
-  <!-- ================= AUTH SCREEN ================= -->
+  <div id="toastContainer"></div>
+    <!-- ================= AUTH SCREEN ================= -->
   <div id="authScreen">
     <div class="auth-card">
       <div class="auth-logo">🚀 <span>APEX</span>TRADE</div>
@@ -224,13 +253,13 @@
       <form id="loginForm">
         <div class="form-group">
           <label>Email Address</label>
-          <input type="text" class="form-control" id="loginEmail" placeholder="Enter your email" required />
+          <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required />
         </div>
         <div class="form-group">
           <label>Password</label>
           <input type="password" class="form-control" id="loginPass" placeholder="Enter password" required />
         </div>
-        <button type="submit" class="btn-primary">LOGIN TO ACCOUNT</button>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">LOGIN TO ACCOUNT</button>
       </form>
 
       <form id="registerForm" class="hidden">
@@ -244,9 +273,9 @@
         </div>
         <div class="form-group">
           <label>Create Password</label>
-          <input type="password" class="form-control" id="regPass" placeholder="Min 4 characters" required />
+          <input type="password" class="form-control" id="regPass" placeholder="Min 6 characters" required />
         </div>
-        <button type="submit" class="btn-primary">CREATE FREE ACCOUNT</button>
+        <button type="submit" class="btn-primary" id="regSubmitBtn">CREATE FREE ACCOUNT</button>
       </form>
     </div>
   </div>
@@ -266,7 +295,8 @@
         <button class="btn-small" onclick="switchPage('wallet')">+ Deposit</button>
       </div>
     </header>
-         <!-- PAGE 1: ROCKET CRASH -->
+
+    <!-- PAGE 1: ROCKET CRASH -->
     <section id="page-crash" class="page-view">
       <div class="history-bar" id="historyBar">
         <span style="color:var(--text-muted);font-size:0.85rem;margin-right:4px;">History:</span>
@@ -354,29 +384,55 @@
             <button class="method-btn" onclick="selectMethod(this, 'IME Pay')">IME Pay</button>
             <button class="method-btn" onclick="selectMethod(this, 'Bank')">Bank</button>
           </div>
-          <div id="esewaQrBox" class="qr-box">
-            <div class="qr-meta">Scan to Deposit via eSewa — <strong>Kapil B.k.</strong> (<code>9747904676</code>)</div>
-            <img id="esewaQrImg" src="" alt="eSewa QR Code — Kapil B.k. 9747904676" />
-            <div class="qr-meta">Pay at least <strong>NPR 500</strong> and enter your sender ID/number below</div>
+
+          <div id="esewaQrBox" class="qr-box show">
+            <div class="qr-meta">
+              Pay to <strong>Kapil B.k.</strong> via eSewa (Min. <strong>NPR 500</strong>)
+            </div>
+            <div class="display-phone-wrap">
+              <div class="qr-meta" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;">Copy Payment Number</div>
+              <div class="display-phone" id="depositPhoneNumber">9747904676</div>
+              <button type="button" class="copy-phone-btn" id="copyPhoneBtn" onclick="copyDepositPhone()">📋 COPY NUMBER</button>
+            </div>
+            <img id="esewaQrImg" src="342.jpg" alt="eSewa QR Code — Kapil B.k. 9747904676" onerror="this.style.display='none';" />
+            <div class="qr-meta">QR optional if you send directly to <strong>9747904676</strong>.</div>
           </div>
+
+          <div class="verify-note" id="depositVerifyNote">
+            ⚠️ <strong>Anti-Fake Payment Protection:</strong> Submitting a deposit does <strong>not</strong> add balance automatically. Enter your real sender number, exact <strong>Transaction Code</strong>, and amount — balance is credited only after <strong>duttbhattram@gmail.com</strong> verifies the payment.
+          </div>
+
           <div class="form-group">
-            <label id="walletAccountLabel">eSewa ID / Phone Number</label>
-            <input type="text" class="form-control" id="walletAccount" placeholder="e.g. 98XXXXXXXX" />
+            <label id="walletAccountLabel">Your eSewa ID / Phone Number (10 digits)</label>
+            <input type="text" class="form-control" id="walletAccount" placeholder="e.g. 98XXXXXXXX" maxlength="30" />
           </div>
+
+          <div class="form-group" id="txRefGroup">
+            <label id="walletRefLabel">eSewa Transaction Code / Ref ID (Required for Deposit)</label>
+            <input type="text" class="form-control" id="walletTxRef" placeholder="e.g. 0A1B2C3D (exact code from receipt)" maxlength="30" />
+          </div>
+
           <div class="form-group">
             <label id="walletAmountLabel">Amount (NPR) — Min. NPR 500</label>
             <input type="number" class="form-control" id="walletAmount" value="500" min="500" />
           </div>
-          <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">CONFIRM DEPOSIT</button>
+          <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">SUBMIT DEPOSIT FOR VERIFICATION</button>
 
-          <!-- Admin-Only Manual Balance Top-Up -->
+          <!-- Admin-Only Manual Balance Top-Up & Pending Queue -->
           <div id="adminTopupBox" class="admin-box hidden">
             <h4 style="margin-bottom:4px;">🛠️ Admin Manual Balance Top-Up</h4>
-            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>duttbhattram@gmail.com</strong> can add balance to any registered user.</p>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>duttbhattram@gmail.com</strong> can top-up or approve pending deposits in Firestore.</p>
             <div class="admin-row">
               <input type="email" id="topupEmail" class="form-control" placeholder="User email (e.g. user@mail.com)" />
               <input type="number" id="topupAmount" class="form-control" placeholder="Amount" min="1" />
-              <button class="btn-small" style="padding:0 16px;" onclick="manualTopupUser()">Add Balance</button>
+              <button class="btn-small" id="topupBtn" style="padding:0 16px;" onclick="manualTopupUser()">Add Balance</button>
+            </div>
+
+            <div style="margin-top:16px;">
+              <h4 style="margin-bottom:6px;">⏳ Pending Deposit Requests (Verify in eSewa First)</h4>
+              <div id="pendingDepositsList">
+                <p style="font-size:0.82rem;color:var(--text-muted);">No pending deposits loaded.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -385,7 +441,7 @@
           <h3 style="margin-bottom:10px;">📜 Transaction History</h3>
           <div style="overflow-x:auto;">
             <table class="tx-table">
-              <thead><tr><th>Type</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+              <thead><tr><th>Type</th><th>Method / Ref</th><th>Amount</th><th>Status</th></tr></thead>
               <tbody id="txHistoryBody">
                 <tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>
               </tbody>
@@ -430,10 +486,13 @@
 
   <script>
     const MIN_DEPOSIT = 500;
+    const DEPOSIT_PHONE = '9747904676';
     const ESEWA_QR_SRC = '342.jpg';
     const ADMIN_EMAIL = 'duttbhattram@gmail.com';
+    const USERS_COLLECTION = 'apex_users';
+    const DEPOSITS_COLLECTION = 'apex_deposit_requests';
+    const USED_REFS_COLLECTION = 'apex_used_refs';
 
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
     const firebaseConfig = {
       apiKey: "AIzaSyAix3TMiHCDkhraDZWAGlGooi6oJi0Zv0Q",
       authDomain: "apex-trader-40ba8.firebaseapp.com",
@@ -444,52 +503,33 @@
       measurementId: "G-J5S30TRZKH"
     };
 
-    let firebaseApp = null;
-    let firebaseAuth = null;
-    let firebaseDB = null;
-    let firebaseReady = false;
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
 
-    function initFirebaseBridge() {
-      try {
-        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
-          firebaseApp = firebase.initializeApp(firebaseConfig);
-          firebaseAuth = firebase.auth();
-          firebaseDB = firebase.firestore();
-          firebaseReady = true;
-        } else if (typeof firebase !== 'undefined' && firebase.apps.length) {
-          firebaseApp = firebase.app();
-          firebaseAuth = firebase.auth();
-          firebaseDB = firebase.firestore();
-          firebaseReady = true;
-        }
-      } catch (err) {
-        console.warn('Firebase init fallback to localStorage:', err);
-        firebaseReady = false;
-      }
-    }
-    initFirebaseBridge();
+    let currentUser = null;
+    let unsubscribeUserDoc = null;
+    let unsubscribePendingDeposits = null;
 
-    function syncUserToFirestore(userObj) {
-      if (!firebaseReady || !firebaseDB || !userObj || !userObj.email) return;
-      const docId = encodeURIComponent(userObj.email.trim().toLowerCase());
-      firebaseDB.collection('apex_users').doc(docId).set({
-        id: userObj.id,
-        name: userObj.name,
-        email: userObj.email.trim().toLowerCase(),
-        balance: Number(userObj.balance || 0),
-        gamesPlayed: Number(userObj.gamesPlayed || 0),
-        wins: Number(userObj.wins || 0),
-        transactions: Array.isArray(userObj.transactions) ? userObj.transactions.slice(0, 25) : [],
-        updatedAt: new Date().toISOString()
-      }, { merge: true }).catch(() => {});
+    function normalizeEmail(email) {
+      return (email || '').trim().toLowerCase();
     }
-        function showToast(msg, type = 'success') {
+
+    function normalizeTxRef(ref) {
+      return (ref || '').trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    function userDocIdFromEmail(email) {
+      return encodeURIComponent(normalizeEmail(email));
+    }
+
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toastContainer');
       const div = document.createElement('div');
       div.className = `toast ${type}`;
       div.textContent = msg;
       container.appendChild(div);
-      setTimeout(() => div.remove(), 3500);
+      setTimeout(() => div.remove(), 3800);
     }
 
     function fmtNPR(num) {
@@ -497,36 +537,79 @@
     }
 
     function isAdminUser(user = currentUser) {
-      return Boolean(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL);
+      return Boolean(user && user.email && normalizeEmail(user.email) === ADMIN_EMAIL);
+    }
+
+    async function copyDepositPhone() {
+      const btn = document.getElementById('copyPhoneBtn');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(DEPOSIT_PHONE);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = DEPOSIT_PHONE;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        showToast(`Copied ${DEPOSIT_PHONE}!`, 'info');
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = '✅ COPIED!';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+      } catch (err) {
+        showToast('Could not auto-copy. Long-press 9747904676 to copy.', 'error');
+      }
+    }
+
+    function startListeningPendingDeposits() {
+      if (unsubscribePendingDeposits) {
+        unsubscribePendingDeposits();
+        unsubscribePendingDeposits = null;
+      }
+      if (!isAdminUser()) return;
+
+      unsubscribePendingDeposits = db.collection(DEPOSITS_COLLECTION)
+        .where('status', '==', 'Pending')
+        .onSnapshot((snap) => {
+          const box = document.getElementById('pendingDepositsList');
+          if (!box) return;
+          if (snap.empty) {
+            box.innerHTML = '<p style="font-size:0.82rem;color:var(--text-muted);">No pending deposits to verify.</p>';
+            return;
+          }
+          const items = [];
+          snap.forEach((doc) => items.push({ id: doc.id, ...doc.data() }));
+          box.innerHTML = items.map((item) => `
+            <div class="pending-card">
+              <div style="font-size:0.84rem;line-height:1.45;">
+                <strong>${item.email}</strong> • <span style="color:var(--accent-gold);">${fmtNPR(item.amount)}</span><br/>
+                <span style="color:var(--text-muted);">Method: ${item.method} | Sender: ${item.senderAccount} | Ref: <strong>${item.txRef}</strong></span>
+              </div>
+              <div class="pending-actions">
+                <button class="btn-approve" onclick="approveDepositRequest('${item.id}')">Approve & Credit</button>
+                <button class="btn-reject" onclick="rejectDepositRequest('${item.id}')">Reject Fake</button>
+              </div>
+            </div>
+          `).join('');
+        }, (err) => {
+          console.error('Pending deposits listener error:', err);
+        });
     }
 
     function updateAdminUI() {
       const adminBox = document.getElementById('adminTopupBox');
       if (!adminBox) return;
-      adminBox.classList.toggle('hidden', !isAdminUser());
-    }
-
-    /* ================= USER & AUTH SYSTEM ================= */
-    let currentUser = JSON.parse(localStorage.getItem('apex_current_user')) || null;
-    let usersDB = JSON.parse(localStorage.getItem('apex_users_db')) || [];
-
-    function syncDB() {
-      localStorage.setItem('apex_users_db', JSON.stringify(usersDB));
-      if (currentUser) {
-        const fresh = usersDB.find(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
-        if (fresh) currentUser = fresh;
-        localStorage.setItem('apex_current_user', JSON.stringify(currentUser));
-        syncUserToFirestore(currentUser);
+      const admin = isAdminUser();
+      adminBox.classList.toggle('hidden', !admin);
+      if (admin) {
+        startListeningPendingDeposits();
+      } else if (unsubscribePendingDeposits) {
+        unsubscribePendingDeposits();
+        unsubscribePendingDeposits = null;
       }
-      updateAllUI();
-    }
-
-    function saveUser() {
-      if (!currentUser) return;
-      const idx = usersDB.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
-      if (idx !== -1) usersDB[idx] = currentUser;
-      else usersDB.push(currentUser);
-      syncDB();
     }
 
     function updateAllUI() {
@@ -535,15 +618,77 @@
       const bal = fmtNPR(currentUser.balance);
       document.getElementById('headerBalance').textContent = bal;
       document.getElementById('profBalance').textContent = bal;
-      document.getElementById('profName').textContent = currentUser.name;
-      document.getElementById('profEmail').textContent = currentUser.email;
-      document.getElementById('profAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('profName').textContent = currentUser.name || 'Trader';
+      document.getElementById('profEmail').textContent = currentUser.email || '';
+      document.getElementById('profAvatar').textContent = (currentUser.name || 'U').charAt(0).toUpperCase();
       document.getElementById('profGames').textContent = currentUser.gamesPlayed || 0;
       document.getElementById('profWins').textContent = currentUser.wins || 0;
-      document.getElementById('profId').textContent = currentUser.id;
+      document.getElementById('profId').textContent = currentUser.id || '#APX-0000';
       renderTxHistory();
     }
 
+    async function ensureUserFirestoreDoc(fbUser, displayName = '') {
+      const email = normalizeEmail(fbUser.email);
+      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+
+      await db.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        const now = firebase.firestore.FieldValue.serverTimestamp();
+        if (!snap.exists) {
+          tx.set(docRef, {
+            uid: fbUser.uid,
+            id: '#APX-' + Math.floor(1000 + Math.random() * 9000),
+            name: (displayName || fbUser.displayName || email.split('@')[0] || 'Trader').trim(),
+            email,
+            balance: 0,
+            gamesPlayed: 0,
+            wins: 0,
+            transactions: [],
+            createdAt: now,
+            updatedAt: now
+          });
+        } else {
+          const patch = { uid: fbUser.uid, email, updatedAt: now };
+          if (displayName) patch.name = displayName.trim();
+          tx.set(docRef, patch, { merge: true });
+        }
+      });
+
+      return docRef;
+    }
+
+    function startListeningUserDoc(email) {
+      if (unsubscribeUserDoc) {
+        unsubscribeUserDoc();
+        unsubscribeUserDoc = null;
+      }
+      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+      unsubscribeUserDoc = docRef.onSnapshot((snap) => {
+        if (!snap.exists) return;
+        const data = snap.data();
+        const prevBal = currentUser ? Number(currentUser.balance || 0) : Number(data.balance || 0);
+        const nextBal = Number(data.balance || 0);
+        currentUser = {
+          uid: data.uid || auth.currentUser?.uid,
+          id: data.id || '#APX-0000',
+          name: data.name || email.split('@')[0],
+          email: normalizeEmail(data.email || email),
+          balance: nextBal,
+          gamesPlayed: Number(data.gamesPlayed || 0),
+          wins: Number(data.wins || 0),
+          transactions: Array.isArray(data.transactions) ? data.transactions : []
+        };
+        updateAllUI();
+        if (nextBal > prevBal) {
+          showToast(`Wallet updated: +${fmtNPR(nextBal - prevBal)}`, 'info');
+        }
+      }, (err) => {
+        console.error('Firestore listener error:', err);
+        showToast('Firestore sync error. Check Firestore Rules.', 'error');
+      });
+    }
+
+    /* ================= AUTH SYSTEM (DIRECT FIREBASE) ================= */
     const tabLogin = document.getElementById('tabLogin');
     const tabRegister = document.getElementById('tabRegister');
     const loginForm = document.getElementById('loginForm');
@@ -561,41 +706,73 @@
       authError.textContent = '';
     };
 
-    registerForm.onsubmit = (e) => {
+    registerForm.onsubmit = async (e) => {
       e.preventDefault();
+      authError.textContent = '';
+      const btn = document.getElementById('regSubmitBtn');
       const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const email = normalizeEmail(document.getElementById('regEmail').value);
       const pass = document.getElementById('regPass').value;
-      if (pass.length < 4) { authError.textContent = 'Password must be at least 4 characters.'; return; }
-      if (usersDB.some(u => u.email.toLowerCase() === email)) { authError.textContent = 'Account already exists. Please Login.'; return; }
 
-      const newUser = {
-        id: '#APX-' + Math.floor(1000 + Math.random() * 9000),
-        name, email, pass, balance: 0.00, gamesPlayed: 0, wins: 0, transactions: []
-      };
-      usersDB.push(newUser);
-      currentUser = newUser;
-      saveUser();
-      if (firebaseReady && firebaseAuth) {
-        firebaseAuth.createUserWithEmailAndPassword(email, pass).catch(() => {});
+      if (pass.length < 6) {
+        authError.textContent = 'Password must be at least 6 characters.';
+        return;
       }
-      enterApp();
-      showToast('Account created with NPR 0.00 balance. Deposit at least NPR 500 to play.', 'info');
+
+      btn.disabled = true;
+      btn.textContent = 'CREATING ACCOUNT...';
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        await cred.user.updateProfile({ displayName: name });
+        await ensureUserFirestoreDoc(cred.user, name);
+        showToast('Account created and synced to Firebase!', 'info');
+      } catch (err) {
+        authError.textContent = err.message || 'Registration failed.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'CREATE FREE ACCOUNT';
+      }
     };
 
-    loginForm.onsubmit = (e) => {
+    loginForm.onsubmit = async (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      authError.textContent = '';
+      const btn = document.getElementById('loginSubmitBtn');
+      const email = normalizeEmail(document.getElementById('loginEmail').value);
       const pass = document.getElementById('loginPass').value;
-      const found = usersDB.find(u => u.email.toLowerCase() === email && u.pass === pass);
-      if (!found) { authError.textContent = 'Invalid email or password.'; return; }
-      currentUser = found;
-      saveUser();
-      if (firebaseReady && firebaseAuth) {
-        firebaseAuth.signInWithEmailAndPassword(email, pass).catch(() => {});
+
+      btn.disabled = true;
+      btn.textContent = 'LOGGING IN...';
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, pass);
+        await ensureUserFirestoreDoc(cred.user);
+      } catch (err) {
+        authError.textContent = err.message || 'Invalid email or password.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'LOGIN TO ACCOUNT';
       }
-      enterApp();
     };
+
+    auth.onAuthStateChanged(async (fbUser) => {
+      if (fbUser && fbUser.email) {
+        try {
+          await ensureUserFirestoreDoc(fbUser);
+          startListeningUserDoc(fbUser.email);
+          enterApp();
+        } catch (err) {
+          console.error(err);
+          authError.textContent = 'Failed to sync user profile with Firestore.';
+        }
+      } else {
+        if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+        if (unsubscribePendingDeposits) { unsubscribePendingDeposits(); unsubscribePendingDeposits = null; }
+        currentUser = null;
+        updateAdminUI();
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('authScreen').classList.remove('hidden');
+      }
+    });
 
     function enterApp() {
       document.getElementById('authScreen').classList.add('hidden');
@@ -610,26 +787,27 @@
       }
     }
 
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem('apex_current_user');
-      if (firebaseReady && firebaseAuth) {
-        firebaseAuth.signOut().catch(() => {});
-      }
-      updateAdminUI();
-      document.getElementById('mainApp').classList.add('hidden');
-      document.getElementById('authScreen').classList.remove('hidden');
+    async function logout() {
+      await auth.signOut();
     }
 
-    function updateProfileName() {
+    async function updateProfileName() {
       const val = document.getElementById('updateNameInput').value.trim();
-      if (!val) return;
-      currentUser.name = val;
-      saveUser();
-      document.getElementById('updateNameInput').value = '';
-      showToast('Profile name updated!');
+      if (!val || !auth.currentUser) return;
+      try {
+        await auth.currentUser.updateProfile({ displayName: val });
+        await db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(auth.currentUser.email)).set({
+          name: val,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        document.getElementById('updateNameInput').value = '';
+        showToast('Profile name updated in Firestore!');
+      } catch (err) {
+        showToast(err.message || 'Failed to update name.', 'error');
+      }
     }
-
+      </script>
+        <script>
     /* ================= NAVIGATION ================= */
     function switchPage(pageName) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
@@ -644,16 +822,22 @@
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchPage(btn.dataset.page));
     });
-        /* ================= WALLET (DEPOSIT / WITHDRAW / ADMIN TOPUP) ================= */
+
+    /* ================= WALLET (ANTI-FAKE + FIRESTORE) ================= */
     let walletMode = 'deposit';
     let selectedMethod = 'eSewa';
 
     function updateQrVisibility() {
       const qrBox = document.getElementById('esewaQrBox');
       const qrImg = document.getElementById('esewaQrImg');
+      const refGroup = document.getElementById('txRefGroup');
+      const verifyNote = document.getElementById('depositVerifyNote');
       if (!qrBox || !qrImg) return;
       if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) qrImg.setAttribute('src', ESEWA_QR_SRC);
-      qrBox.classList.toggle('show', walletMode === 'deposit' && selectedMethod === 'eSewa');
+      const isDeposit = walletMode === 'deposit';
+      qrBox.classList.toggle('show', isDeposit && selectedMethod === 'eSewa');
+      if (refGroup) refGroup.classList.toggle('hidden', !isDeposit);
+      if (verifyNote) verifyNote.classList.toggle('hidden', !isDeposit);
     }
 
     function switchWalletTab(mode) {
@@ -662,7 +846,8 @@
       const amtLabel = document.getElementById('walletAmountLabel');
       document.getElementById('tabDeposit').classList.toggle('active', mode === 'deposit');
       document.getElementById('tabWithdraw').classList.toggle('active', mode === 'withdraw');
-      document.getElementById('walletSubmitBtn').textContent = mode === 'deposit' ? 'CONFIRM DEPOSIT' : 'REQUEST WITHDRAW';
+      document.getElementById('walletSubmitBtn').textContent =
+        mode === 'deposit' ? 'SUBMIT DEPOSIT FOR VERIFICATION' : 'REQUEST WITHDRAW';
 
       if (mode === 'deposit') {
         amtLabel.textContent = `Amount (NPR) — Min. NPR ${MIN_DEPOSIT}`;
@@ -679,66 +864,295 @@
       selectedMethod = name;
       document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
-      document.getElementById('walletAccountLabel').textContent = `${name} ID / Account Number`;
+      document.getElementById('walletAccountLabel').textContent = `Your ${name} ID / Account Number`;
+      document.getElementById('walletRefLabel').textContent = `${name} Transaction Code / Ref ID (Required for Deposit)`;
       updateQrVisibility();
     }
 
-    function processWalletTx() {
-      const acc = document.getElementById('walletAccount').value.trim();
-      const amt = parseFloat(document.getElementById('walletAmount').value);
-      if (!acc) { showToast(`Please enter your ${selectedMethod} ID/number.`, 'error'); return; }
-      if (isNaN(amt) || amt <= 0) { showToast('Enter a valid amount.', 'error'); return; }
-
-      if (walletMode === 'deposit') {
-        if (amt < MIN_DEPOSIT) { showToast(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`, 'error'); return; }
-        currentUser.balance += amt;
-        currentUser.transactions.unshift({ type: 'Deposit', method: selectedMethod, amount: amt, status: 'Completed' });
-        showToast(`Deposited ${fmtNPR(amt)} via ${selectedMethod}!`);
-      } else {
-        if (amt > currentUser.balance) { showToast('Insufficient balance!', 'error'); return; }
-        currentUser.balance -= amt;
-        currentUser.transactions.unshift({ type: 'Withdraw', method: selectedMethod, amount: amt, status: 'Processed' });
-        showToast(`Withdrawal of ${fmtNPR(amt)} sent to ${selectedMethod} (${acc}).`);
+    function isValidWalletAccount(method, acc) {
+      if (method === 'eSewa' || method === 'Khalti' || method === 'IME Pay') {
+        return /^9[78]\d{8}$/.test(acc);
       }
-      saveUser();
+      return acc.length >= 6;
     }
 
-    function manualTopupUser() {
+    function isValidTxCode(method, code) {
+      if (method === 'eSewa') {
+        return /^[A-Z0-9]{6,20}$/.test(code);
+      }
+      return /^[A-Z0-9_-]{6,24}$/.test(code);
+    }
+
+    async function mutateUserBalanceFirestore(email, deltaFn, txEntry) {
+      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        if (!snap.exists) {
+          throw new Error('User not found in Firestore.');
+        }
+        const data = snap.data();
+        const curBal = Number(data.balance || 0);
+        const nextBal = deltaFn(curBal, data);
+        const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
+        const nextTx = txEntry ? [txEntry, ...prevTx].slice(0, 25) : prevTx;
+        tx.set(docRef, {
+          balance: nextBal,
+          transactions: nextTx,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        return nextBal;
+      });
+    }
+
+    async function processWalletTx() {
+      if (!auth.currentUser) return;
+      const acc = document.getElementById('walletAccount').value.trim();
+      const amt = parseFloat(document.getElementById('walletAmount').value);
+      const txRef = normalizeTxRef(document.getElementById('walletTxRef')?.value || '');
+
+      if (!isValidWalletAccount(selectedMethod, acc)) {
+        showToast(`Enter a valid 10-digit ${selectedMethod} number (97/98...) or bank account.`, 'error');
+        return;
+      }
+      if (isNaN(amt) || amt <= 0) {
+        showToast('Enter a valid amount.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('walletSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        if (walletMode === 'deposit') {
+          if (amt < MIN_DEPOSIT) {
+            throw new Error(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`);
+          }
+          if (!isValidTxCode(selectedMethod, txRef)) {
+            throw new Error('Enter a valid Transaction Code (6-20 letters/numbers from payment receipt).');
+          }
+
+          const email = normalizeEmail(auth.currentUser.email);
+          const refDoc = db.collection(USED_REFS_COLLECTION).doc(`${selectedMethod}_${txRef}`);
+          const userDoc = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
+          const reqDoc = db.collection(DEPOSITS_COLLECTION).doc();
+
+          await db.runTransaction(async (tx) => {
+            const refSnap = await tx.get(refDoc);
+            if (refSnap.exists) {
+              throw new Error('This Transaction Code has already been submitted or used.');
+            }
+            const userSnap = await tx.get(userDoc);
+            if (!userSnap.exists) {
+              throw new Error('User profile not found in Firestore.');
+            }
+
+            tx.set(refDoc, {
+              method: selectedMethod,
+              txRef,
+              email,
+              amount: amt,
+              status: 'pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            tx.set(reqDoc, {
+              email,
+              method: selectedMethod,
+              senderAccount: acc,
+              txRef,
+              amount: amt,
+              status: 'Pending',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            const data = userSnap.data();
+            const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
+            const pendingEntry = {
+              type: 'Deposit',
+              method: `${selectedMethod} (${txRef})`,
+              amount: amt,
+              status: 'Pending Verify',
+              at: new Date().toISOString()
+            };
+
+            tx.set(userDoc, {
+              transactions: [pendingEntry, ...prevTx].slice(0, 25),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+          });
+
+          document.getElementById('walletTxRef').value = '';
+          showToast(`Deposit request (${txRef}) submitted. Balance credits after admin verification.`, 'info');
+        } else {
+          await mutateUserBalanceFirestore(
+            auth.currentUser.email,
+            (bal) => {
+              if (amt > bal) throw new Error('Insufficient balance!');
+              return bal - amt;
+            },
+            { type: 'Withdraw', method: selectedMethod, amount: amt, status: 'Pending', at: new Date().toISOString() }
+          );
+          showToast(`Withdrawal request of ${fmtNPR(amt)} submitted (${acc}).`);
+        }
+      } catch (err) {
+        showToast(err.message || 'Transaction failed.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function approveDepositRequest(reqId) {
+      if (!isAdminUser()) {
+        showToast('Only duttbhattram@gmail.com can approve deposits.', 'error');
+        return;
+      }
+      const reqDoc = db.collection(DEPOSITS_COLLECTION).doc(reqId);
+      try {
+        await db.runTransaction(async (tx) => {
+          const reqSnap = await tx.get(reqDoc);
+          if (!reqSnap.exists) throw new Error('Deposit request not found.');
+          const reqData = reqSnap.data();
+          if (reqData.status !== 'Pending') throw new Error('Request already processed.');
+
+          const targetEmail = normalizeEmail(reqData.email);
+          const amt = Number(reqData.amount || 0);
+          const userDoc = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(targetEmail));
+          const userSnap = await tx.get(userDoc);
+          if (!userSnap.exists) throw new Error('Target user not found.');
+
+          const userData = userSnap.data();
+          const nextBal = Number(userData.balance || 0) + amt;
+          const prevTx = Array.isArray(userData.transactions) ? userData.transactions : [];
+          const approvedEntry = {
+            type: 'Deposit',
+            method: `${reqData.method} (${reqData.txRef})`,
+            amount: amt,
+            status: 'Approved',
+            at: new Date().toISOString()
+          };
+
+          tx.set(userDoc, {
+            balance: nextBal,
+            transactions: [approvedEntry, ...prevTx].slice(0, 25),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          tx.set(reqDoc, {
+            status: 'Approved',
+            approvedBy: ADMIN_EMAIL,
+            approvedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          const refDoc = db.collection(USED_REFS_COLLECTION).doc(`${reqData.method}_${reqData.txRef}`);
+          tx.set(refDoc, { status: 'approved', approvedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        });
+        showToast('Deposit approved and balance credited!');
+      } catch (err) {
+        showToast(err.message || 'Approval failed.', 'error');
+      }
+    }
+
+    async function rejectDepositRequest(reqId) {
+      if (!isAdminUser()) {
+        showToast('Only duttbhattram@gmail.com can reject deposits.', 'error');
+        return;
+      }
+      const reqDoc = db.collection(DEPOSITS_COLLECTION).doc(reqId);
+      try {
+        await db.runTransaction(async (tx) => {
+          const reqSnap = await tx.get(reqDoc);
+          if (!reqSnap.exists) throw new Error('Deposit request not found.');
+          const reqData = reqSnap.data();
+          if (reqData.status !== 'Pending') throw new Error('Request already processed.');
+
+          tx.set(reqDoc, {
+            status: 'Rejected',
+            rejectedBy: ADMIN_EMAIL,
+            rejectedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          const refDoc = db.collection(USED_REFS_COLLECTION).doc(`${reqData.method}_${reqData.txRef}`);
+          tx.set(refDoc, { status: 'rejected', rejectedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        });
+        showToast('Fake/unverified deposit rejected.', 'info');
+      } catch (err) {
+        showToast(err.message || 'Rejection failed.', 'error');
+      }
+    }
+
+    async function manualTopupUser() {
       if (!isAdminUser()) {
         updateAdminUI();
         showToast('Access denied: only duttbhattram@gmail.com can add user balance.', 'error');
         return;
       }
-      const targetEmail = document.getElementById('topupEmail').value.trim().toLowerCase();
+      const targetEmail = normalizeEmail(document.getElementById('topupEmail').value);
       const amt = parseFloat(document.getElementById('topupAmount').value);
-      if (!targetEmail || isNaN(amt) || amt <= 0) { showToast('Enter valid user email and positive amount.', 'error'); return; }
-      const targetUser = usersDB.find(u => u.email.toLowerCase() === targetEmail);
-      if (!targetUser) { showToast('User not found with that email.', 'error'); return; }
-      targetUser.balance = Number(targetUser.balance || 0) + amt;
-      targetUser.transactions = targetUser.transactions || [];
-      targetUser.transactions.unshift({ type: 'Top-Up', method: 'Admin/QR', amount: amt, status: 'Approved' });
-      syncDB();
-      syncUserToFirestore(targetUser);
-      document.getElementById('topupAmount').value = '';
-      showToast(`Added ${fmtNPR(amt)} to ${targetUser.email}. New balance: ${fmtNPR(targetUser.balance)}`);
+      if (!targetEmail || isNaN(amt) || amt <= 0) {
+        showToast('Enter valid user email and positive amount.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('topupBtn');
+      btn.disabled = true;
+      try {
+        const newBal = await mutateUserBalanceFirestore(
+          targetEmail,
+          (bal) => bal + amt,
+          { type: 'Top-Up', method: 'Admin Manual', amount: amt, status: 'Approved', at: new Date().toISOString() }
+        );
+        document.getElementById('topupAmount').value = '';
+        showToast(`Added ${fmtNPR(amt)} to ${targetEmail}. New balance: ${fmtNPR(newBal)}`);
+      } catch (err) {
+        showToast(err.message || 'User not found in Firestore.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function renderTxHistory() {
       const tbody = document.getElementById('txHistoryBody');
-      if (!currentUser.transactions || currentUser.transactions.length === 0) {
+      if (!currentUser || !currentUser.transactions || currentUser.transactions.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">No transactions yet.</td></tr>';
         return;
       }
-      tbody.innerHTML = currentUser.transactions.slice(0, 10).map(tx => `
-        <tr>
-          <td style="font-weight:700;color:${tx.type === 'Withdraw' ? 'var(--accent-red)' : 'var(--accent-green)'};">${tx.type}</td>
-          <td>${tx.method}</td>
-          <td>${fmtNPR(tx.amount)}</td>
-          <td style="color:var(--text-muted);">${tx.status}</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = currentUser.transactions.slice(0, 12).map(tx => {
+        const statusColor = tx.status === 'Approved' || tx.status === 'Completed'
+          ? 'var(--accent-green)'
+          : tx.status === 'Rejected'
+            ? 'var(--accent-red)'
+            : 'var(--accent-gold)';
+        return `
+          <tr>
+            <td style="font-weight:700;color:${tx.type === 'Withdraw' ? 'var(--accent-red)' : 'var(--accent-green)'};">${tx.type}</td>
+            <td>${tx.method}</td>
+            <td>${fmtNPR(tx.amount)}</td>
+            <td style="color:${statusColor};font-weight:600;">${tx.status}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
+    async function applyGameResultFirestore(deltaBalance, gameDelta, winDelta) {
+      if (!auth.currentUser) return;
+      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(auth.currentUser.email));
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(docRef);
+        if (!snap.exists) throw new Error('User profile missing in Firestore.');
+        const data = snap.data();
+        const bal = Number(data.balance || 0);
+        const nextBal = bal + deltaBalance;
+        if (nextBal < 0) throw new Error('Insufficient balance!');
+        tx.set(docRef, {
+          balance: nextBal,
+          gamesPlayed: Number(data.gamesPlayed || 0) + gameDelta,
+          wins: Number(data.wins || 0) + winDelta,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      });
+    }
+        </script>
+          <script>
     /* ================= CAR RACING GAME ================= */
     let selectedCar = 0;
     let racing = false;
@@ -749,23 +1163,32 @@
       document.querySelectorAll('.car-option').forEach((el, i) => el.classList.toggle('selected', i === idx));
     }
 
-    function startRace() {
-      if (racing) return;
-      if (!currentUser || currentUser.balance <= 0) {
+    async function startRace() {
+      if (racing || !currentUser) return;
+      if (currentUser.balance <= 0) {
         showToast(`Your balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
         return;
       }
       const bet = parseFloat(document.getElementById('raceBetInput').value);
-      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) { showToast('Invalid bet or insufficient balance!', 'error'); return; }
+      if (isNaN(bet) || bet <= 0 || bet > currentUser.balance) {
+        showToast('Invalid bet or insufficient balance!', 'error');
+        return;
+      }
 
       racing = true;
-      currentUser.balance -= bet;
-      currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
-      saveUser();
-
       const btn = document.getElementById('startRaceBtn');
       const resultEl = document.getElementById('raceResult');
       btn.disabled = true;
+
+      try {
+        await applyGameResultFirestore(-bet, 1, 0);
+      } catch (err) {
+        racing = false;
+        btn.disabled = false;
+        showToast(err.message || 'Could not place bet.', 'error');
+        return;
+      }
+
       resultEl.style.color = 'var(--accent-gold)';
       resultEl.textContent = '🚦 Racing in progress...';
 
@@ -773,7 +1196,7 @@
       const trackWidth = document.querySelector('.lane').clientWidth - 70;
       const names = ['Red Nitro', 'Blue Apex', 'Gold Fury'];
 
-      const interval = setInterval(() => {
+      const interval = setInterval(async () => {
         for (let i = 0; i < 3; i++) {
           pos[i] += 8 + Math.random() * 24;
           document.getElementById(`car${i}`).style.left = Math.min(pos[i], trackWidth) + 'px';
@@ -785,8 +1208,7 @@
           btn.disabled = false;
           if (winner === selectedCar) {
             const winAmt = bet * 2.5;
-            currentUser.balance += winAmt;
-            currentUser.wins = (currentUser.wins || 0) + 1;
+            await applyGameResultFirestore(winAmt, 0, 1).catch(() => {});
             resultEl.style.color = 'var(--accent-green)';
             resultEl.textContent = `🏆 YOU WON! ${names[winner]} finished 1st (+${fmtNPR(winAmt)})`;
             showToast(`Won ${fmtNPR(winAmt)} in Car Racing!`);
@@ -794,11 +1216,11 @@
             resultEl.style.color = 'var(--accent-red)';
             resultEl.textContent = `❌ ${names[winner]} won. Better luck next race!`;
           }
-          saveUser();
         }
       }, 100);
     }
-        /* ================= ROCKET CRASH GAME ================= */
+
+    /* ================= ROCKET CRASH GAME ================= */
     let crashInitialized = false;
     let gameState = 'WAITING';
     let multiplier = 1.00;
@@ -964,19 +1386,17 @@
       requestAnimationFrame(loop);
     }
 
-    function cashOut() {
+    async function cashOut() {
       if (!hasPlacedBet || hasCashedOut || gameState !== 'RUNNING') return;
       hasCashedOut = true;
       const payout = currentBetAmount * multiplier;
-      currentUser.balance += payout;
-      currentUser.wins = (currentUser.wins || 0) + 1;
-      saveUser();
+      await applyGameResultFirestore(payout, 0, 1).catch(() => {});
       updateCrashBtn();
       renderFeed();
       showToast(`Cashed out ${fmtNPR(payout)} at ${multiplier.toFixed(2)}x!`);
     }
 
-    crashBtn.onclick = () => {
+    crashBtn.onclick = async () => {
       if (gameState === 'WAITING' && !hasPlacedBet) {
         if (!currentUser || currentUser.balance <= 0) {
           showToast(`Balance is NPR 0.00. Deposit at least NPR ${MIN_DEPOSIT} first.`, 'error');
@@ -987,20 +1407,21 @@
           showToast('Invalid bet or insufficient balance!', 'error');
           return;
         }
-        currentUser.balance -= amt;
-        currentUser.gamesPlayed = (currentUser.gamesPlayed || 0) + 1;
-        currentBetAmount = amt;
-        hasPlacedBet = true;
-        saveUser();
-        updateCrashBtn();
-        renderFeed();
+        try {
+          await applyGameResultFirestore(-amt, 1, 0);
+          currentBetAmount = amt;
+          hasPlacedBet = true;
+          updateCrashBtn();
+          renderFeed();
+        } catch (err) {
+          showToast(err.message || 'Failed to place bet.', 'error');
+        }
       } else if (gameState === 'RUNNING' && hasPlacedBet && !hasCashedOut) {
         cashOut();
       }
     };
 
     updateAdminUI();
-    if (currentUser) enterApp();
   </script>
 </body>
 </html>
