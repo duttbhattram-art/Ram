@@ -1421,7 +1421,45 @@
         cashOut();
       }
     };
+import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
+const db = getFirestore();
+const auth = getAuth();
+
+document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+  const walletType = document.getElementById("walletType").value; // e.g. eSewa, Khalti, IME Pay, Bank
+  const recipientNumber = document.getElementById("recipientNumber").value.trim(); // जुन नम्बरमा पैसा पठाउने हो
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!user) {
+    alert("कृपया पहिले लगइन गर्नुहोस्।");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "withdrawals"), {
+      uid: user.uid,
+      userEmail: user.email || "N/A",
+      userPhone: user.phoneNumber || recipientNumber,
+      walletType: walletType,
+      recipientNumber: recipientNumber,
+      amount: amount,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    alert("तपाईंको विथड्रल रिक्वेस्ट सफलतापूर्वक पठाइयो।");
+    e.target.reset();
+  } catch (error) {
+    console.error("Withdraw error:", error);
+    alert("रिक्वेस्ट पठाउँदा समस्या आयो।");
+  }
+});
+                                                
     updateAdminUI();
   </script>
 </body>
