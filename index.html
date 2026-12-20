@@ -486,6 +486,39 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
   <script>
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } from "firebase/firestore";
+
+const db = getFirestore();
+const withdrawListEl = document.getElementById("withdrawList");
+
+const q = query(collection(db, "withdrawals"), orderBy("createdAt", "desc"));
+
+onSnapshot(q, (snapshot) => {
+  withdrawListEl.innerHTML = "";
+
+  snapshot.forEach((docSnap) => {
+    const data = docSnap.data();
+    const id = docSnap.id;
+
+    const item = document.createElement("div");
+    item.innerHTML = `
+      <p><strong>Email:</strong> ${data.userEmail}</p>
+      <p><strong>Number:</strong> ${data.recipientNumber}</p>
+      <p><strong>Method:</strong> ${data.walletType}</p>
+      <p><strong>Amount:</strong> NPR ${data.amount}</p>
+      <p><strong>Status:</strong> ${data.status}</p>
+      <button onclick="updateWithdrawStatus('${id}', 'approved')">Approve</button>
+      <button onclick="updateWithdrawStatus('${id}', 'rejected')">Reject</button>
+      <hr>
+    `;
+    withdrawListEl.appendChild(item);
+  });
+});
+
+window.updateWithdrawStatus = async (id, status) => {
+  await updateDoc(doc(db, "withdrawals", id), { status });
+};
+    
     const MIN_DEPOSIT = 500;
     const DEPOSIT_PHONE = '9747904676';
     const ESEWA_QR_SRC = '342.jpg';
