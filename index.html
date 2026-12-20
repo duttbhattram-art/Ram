@@ -489,7 +489,7 @@
 const { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } = firebase.firestore;
     
 
-const db = getFirestore();
+const db = firebase.firestore();
 const withdrawListEl = document.getElementById("withdrawList");
 
 const q = query(collection(db, "withdrawals"), orderBy("createdAt", "desc"));
