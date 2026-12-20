@@ -107,8 +107,7 @@
     .btn-primary:hover { background: #33eb91; }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .auth-error { color: var(--accent-red); font-size: 0.85rem; margin-bottom: 12px; text-align: center; min-height: 18px; }
-
-    /* ---------- HEADER & NAVIGATION ---------- */
+        /* ---------- HEADER & NAVIGATION ---------- */
     header {
       background: var(--bg-panel); border-bottom: 1px solid var(--border);
       padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
@@ -132,7 +131,8 @@
       background: var(--accent-blue); color: #fff; border: none;
       padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
     }
-        /* ---------- PAGES & CRASH ---------- */
+
+    /* ---------- PAGES & CRASH ---------- */
     .page-view { flex: 1; padding: 20px 24px; max-width: 1500px; width: 100%; margin: 0 auto; }
     .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
     .history-bar {
@@ -175,8 +175,7 @@
     .lane-label { position: absolute; left: 12px; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; }
     .racer { position: absolute; left: 10px; font-size: 2.3rem; transition: left 0.12s linear; transform: scaleX(-1); z-index: 2; }
     .race-result { text-align: center; font-size: 1.25rem; font-weight: 800; min-height: 30px; }
-
-    /* ---------- WALLET (DEPOSIT / WITHDRAW / ANTI-FAKE / ADMIN TOPUP) ---------- */
+        /* ---------- WALLET ---------- */
     .wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .method-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .method-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
@@ -201,7 +200,6 @@
       margin-top: 10px; background: var(--accent-gold); color: #000; border: none;
       padding: 9px 18px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
     }
-    .copy-phone-btn:hover { filter: brightness(1.08); }
     .verify-note {
       background: rgba(255, 196, 0, 0.1); border: 1px solid rgba(255, 196, 0, 0.35);
       color: #ffd54f; padding: 10px 12px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 14px; line-height: 1.45;
@@ -419,10 +417,10 @@
           </div>
           <button class="btn-primary" id="walletSubmitBtn" onclick="processWalletTx()">SUBMIT DEPOSIT FOR VERIFICATION</button>
 
-          <!-- Admin-Only Manual Balance Top-Up & Pending Queue -->
+          <!-- Admin-Only Panel -->
           <div id="adminTopupBox" class="admin-box hidden">
             <h4 style="margin-bottom:4px;">🛠️ Admin Manual Balance Top-Up</h4>
-            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>duttbhattram@gmail.com</strong> can top-up or approve pending deposits in Firestore.</p>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Only <strong>duttbhattram@gmail.com</strong> can top-up, approve deposits, or approve withdrawals in Firestore.</p>
             <div class="admin-row">
               <input type="email" id="topupEmail" class="form-control" placeholder="User email (e.g. user@mail.com)" />
               <input type="number" id="topupAmount" class="form-control" placeholder="Amount" min="1" />
@@ -430,9 +428,16 @@
             </div>
 
             <div style="margin-top:16px;">
-              <h4 style="margin-bottom:6px;">⏳ Pending Deposit Requests (Verify in eSewa First)</h4>
+              <h4 style="margin-bottom:6px;">⏳ Pending Deposit Requests</h4>
               <div id="pendingDepositsList">
                 <p style="font-size:0.82rem;color:var(--text-muted);">No pending deposits loaded.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;">
+              <h4 style="margin-bottom:6px;">💸 Pending Withdraw Requests (Email, Number & Amount)</h4>
+              <div id="withdrawList">
+                <p style="font-size:0.82rem;color:var(--text-muted);">No pending withdrawals loaded.</p>
               </div>
             </div>
           </div>
@@ -480,52 +485,19 @@
       </div>
     </section>
   </div>
-    <!-- Firebase JS SDK v9 (compat) -->
+
+  <!-- Firebase JS SDK v9 (compat only - single clean setup) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-
-  <script>
-const { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc } = firebase.firestore;
-    
-
-const db = firebase.firestore();
-const withdrawListEl = document.getElementById("withdrawList");
-
-const q = query(collection(db, "withdrawals"), orderBy("createdAt", "desc"));
-
-onSnapshot(q, (snapshot) => {
-  withdrawListEl.innerHTML = "";
-
-  snapshot.forEach((docSnap) => {
-    const data = docSnap.data();
-    const id = docSnap.id;
-
-    const item = document.createElement("div");
-    item.innerHTML = `
-      <p><strong>Email:</strong> ${data.userEmail}</p>
-      <p><strong>Number:</strong> ${data.recipientNumber}</p>
-      <p><strong>Method:</strong> ${data.walletType}</p>
-      <p><strong>Amount:</strong> NPR ${data.amount}</p>
-      <p><strong>Status:</strong> ${data.status}</p>
-      <button onclick="updateWithdrawStatus('${id}', 'approved')">Approve</button>
-      <button onclick="updateWithdrawStatus('${id}', 'rejected')">Reject</button>
-      <hr>
-    `;
-    withdrawListEl.appendChild(item);
-  });
-});
-
-window.updateWithdrawStatus = async (id, status) => {
-  await updateDoc(doc(db, "withdrawals", id), { status });
-};
-    
+    <script>
     const MIN_DEPOSIT = 500;
     const DEPOSIT_PHONE = '9747904676';
     const ESEWA_QR_SRC = '342.jpg';
     const ADMIN_EMAIL = 'duttbhattram@gmail.com';
     const USERS_COLLECTION = 'apex_users';
     const DEPOSITS_COLLECTION = 'apex_deposit_requests';
+    const WITHDRAWALS_COLLECTION = 'withdrawals';
     const USED_REFS_COLLECTION = 'apex_used_refs';
 
     const firebaseConfig = {
@@ -545,6 +517,7 @@ window.updateWithdrawStatus = async (id, status) => {
     let currentUser = null;
     let unsubscribeUserDoc = null;
     let unsubscribePendingDeposits = null;
+    let unsubscribeWithdrawals = null;
 
     function normalizeEmail(email) {
       return (email || '').trim().toLowerCase();
@@ -634,16 +607,52 @@ window.updateWithdrawStatus = async (id, status) => {
         });
     }
 
-    function updateAdminUI() {
+    function startListeningWithdrawals() {
+      if (unsubscribeWithdrawals) {
+        unsubscribeWithdrawals();
+        unsubscribeWithdrawals = null;
+      }
+      if (!isAdminUser()) return;
+
+      unsubscribeWithdrawals = db.collection(WITHDRAWALS_COLLECTION)
+        .where('status', '==', 'pending')
+        .onSnapshot((snap) => {
+          const box = document.getElementById('withdrawList');
+          if (!box) return;
+          if (snap.empty) {
+            box.innerHTML = '<p style="font-size:0.82rem;color:var(--text-muted);">No pending withdrawals.</p>';
+            return;
+          }
+          const items = [];
+          snap.forEach((doc) => items.push({ id: doc.id, ...doc.data() }));
+          box.innerHTML = items.map((data) => `
+            <div class="pending-card">
+              <div style="font-size:0.84rem;line-height:1.5;">
+                <strong>Email:</strong> ${data.userEmail || 'N/A'}<br/>
+                <strong>Number:</strong> ${data.recipientNumber || data.userPhone || 'N/A'} • <strong>Method:</strong> ${data.walletType || 'N/A'}<br/>
+                <strong>Amount:</strong> <span style="color:var(--accent-gold);">${fmtNPR(data.amount)}</span> • <strong>Status:</strong> ${data.status}
+              </div>
+              <div class="pending-actions">
+                <button class="btn-approve" onclick="updateWithdrawStatus('${data.id}', 'approved')">Approve</button>
+                <button class="btn-reject" onclick="updateWithdrawStatus('${data.id}', 'rejected')">Reject & Refund</button>
+              </div>
+            </div>
+          `).join('');
+        }, (err) => {
+          console.error('Withdrawals listener error:', err);
+        });
+    }
+          function updateAdminUI() {
       const adminBox = document.getElementById('adminTopupBox');
       if (!adminBox) return;
       const admin = isAdminUser();
       adminBox.classList.toggle('hidden', !admin);
       if (admin) {
         startListeningPendingDeposits();
-      } else if (unsubscribePendingDeposits) {
-        unsubscribePendingDeposits();
-        unsubscribePendingDeposits = null;
+        startListeningWithdrawals();
+      } else {
+        if (unsubscribePendingDeposits) { unsubscribePendingDeposits(); unsubscribePendingDeposits = null; }
+        if (unsubscribeWithdrawals) { unsubscribeWithdrawals(); unsubscribeWithdrawals = null; }
       }
     }
 
@@ -723,7 +732,7 @@ window.updateWithdrawStatus = async (id, status) => {
       });
     }
 
-    /* ================= AUTH SYSTEM (DIRECT FIREBASE) ================= */
+    /* ================= AUTH SYSTEM ================= */
     const tabLogin = document.getElementById('tabLogin');
     const tabRegister = document.getElementById('tabRegister');
     const loginForm = document.getElementById('loginForm');
@@ -802,6 +811,7 @@ window.updateWithdrawStatus = async (id, status) => {
       } else {
         if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
         if (unsubscribePendingDeposits) { unsubscribePendingDeposits(); unsubscribePendingDeposits = null; }
+        if (unsubscribeWithdrawals) { unsubscribeWithdrawals(); unsubscribeWithdrawals = null; }
         currentUser = null;
         updateAdminUI();
         document.getElementById('mainApp').classList.add('hidden');
@@ -840,199 +850,52 @@ window.updateWithdrawStatus = async (id, status) => {
       } catch (err) {
         showToast(err.message || 'Failed to update name.', 'error');
       }
-    }
-      </script>
-        <script>
-    /* ================= NAVIGATION ================= */
-    function switchPage(pageName) {
-      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`page-${pageName}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageName));
-      if (pageName === 'crash') resizeCanvas();
-      if (pageName === 'wallet') {
-        updateQrVisibility();
-        updateAdminUI();
-      }
-    }
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchPage(btn.dataset.page));
-    });
-
-    /* ================= WALLET (ANTI-FAKE + FIRESTORE) ================= */
-    let walletMode = 'deposit';
-    let selectedMethod = 'eSewa';
-
-    function updateQrVisibility() {
-      const qrBox = document.getElementById('esewaQrBox');
-      const qrImg = document.getElementById('esewaQrImg');
-      const refGroup = document.getElementById('txRefGroup');
-      const verifyNote = document.getElementById('depositVerifyNote');
-      if (!qrBox || !qrImg) return;
-      if (qrImg.getAttribute('src') !== ESEWA_QR_SRC) qrImg.setAttribute('src', ESEWA_QR_SRC);
-      const isDeposit = walletMode === 'deposit';
-      qrBox.classList.toggle('show', isDeposit && selectedMethod === 'eSewa');
-      if (refGroup) refGroup.classList.toggle('hidden', !isDeposit);
-      if (verifyNote) verifyNote.classList.toggle('hidden', !isDeposit);
-    }
-
-    function switchWalletTab(mode) {
-      walletMode = mode;
-      const amtInput = document.getElementById('walletAmount');
-      const amtLabel = document.getElementById('walletAmountLabel');
-      document.getElementById('tabDeposit').classList.toggle('active', mode === 'deposit');
-      document.getElementById('tabWithdraw').classList.toggle('active', mode === 'withdraw');
-      document.getElementById('walletSubmitBtn').textContent =
-        mode === 'deposit' ? 'SUBMIT DEPOSIT FOR VERIFICATION' : 'REQUEST WITHDRAW';
-
-      if (mode === 'deposit') {
-        amtLabel.textContent = `Amount (NPR) — Min. NPR ${MIN_DEPOSIT}`;
-        amtInput.min = MIN_DEPOSIT;
-        if (parseFloat(amtInput.value) < MIN_DEPOSIT) amtInput.value = MIN_DEPOSIT;
-      } else {
-        amtLabel.textContent = 'Amount (NPR)';
-        amtInput.min = 1;
-      }
-      updateQrVisibility();
-    }
-
-    function selectMethod(el, name) {
-      selectedMethod = name;
-      document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('walletAccountLabel').textContent = `Your ${name} ID / Account Number`;
-      document.getElementById('walletRefLabel').textContent = `${name} Transaction Code / Ref ID (Required for Deposit)`;
-      updateQrVisibility();
-    }
-
-    function isValidWalletAccount(method, acc) {
-      if (method === 'eSewa' || method === 'Khalti' || method === 'IME Pay') {
-        return /^9[78]\d{8}$/.test(acc);
-      }
-      return acc.length >= 6;
-    }
-
-    function isValidTxCode(method, code) {
-      if (method === 'eSewa') {
-        return /^[A-Z0-9]{6,20}$/.test(code);
-      }
-      return /^[A-Z0-9_-]{6,24}$/.test(code);
-    }
-
-    async function mutateUserBalanceFirestore(email, deltaFn, txEntry) {
-      const docRef = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
-      return db.runTransaction(async (tx) => {
-        const snap = await tx.get(docRef);
-        if (!snap.exists) {
-          throw new Error('User not found in Firestore.');
         }
-        const data = snap.data();
-        const curBal = Number(data.balance || 0);
-        const nextBal = deltaFn(curBal, data);
-        const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
-        const nextTx = txEntry ? [txEntry, ...prevTx].slice(0, 25) : prevTx;
-        tx.set(docRef, {
-          balance: nextBal,
-          transactions: nextTx,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        return nextBal;
-      });
-    }
-
-    async function processWalletTx() {
-      if (!auth.currentUser) return;
-      const acc = document.getElementById('walletAccount').value.trim();
-      const amt = parseFloat(document.getElementById('walletAmount').value);
-      const txRef = normalizeTxRef(document.getElementById('walletTxRef')?.value || '');
-
-      if (!isValidWalletAccount(selectedMethod, acc)) {
-        showToast(`Enter a valid 10-digit ${selectedMethod} number (97/98...) or bank account.`, 'error');
+          async function updateWithdrawStatus(withdrawId, status) {
+      if (!isAdminUser()) {
+        showToast('Only duttbhattram@gmail.com can update withdrawals.', 'error');
         return;
       }
-      if (isNaN(amt) || amt <= 0) {
-        showToast('Enter a valid amount.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('walletSubmitBtn');
-      btn.disabled = true;
-
+      const wDoc = db.collection(WITHDRAWALS_COLLECTION).doc(withdrawId);
       try {
-        if (walletMode === 'deposit') {
-          if (amt < MIN_DEPOSIT) {
-            throw new Error(`Minimum deposit amount is NPR ${MIN_DEPOSIT}.`);
-          }
-          if (!isValidTxCode(selectedMethod, txRef)) {
-            throw new Error('Enter a valid Transaction Code (6-20 letters/numbers from payment receipt).');
-          }
+        await db.runTransaction(async (tx) => {
+          const wSnap = await tx.get(wDoc);
+          if (!wSnap.exists) throw new Error('Withdrawal request not found.');
+          const wData = wSnap.data();
+          if (wData.status !== 'pending') throw new Error('Already processed.');
 
-          const email = normalizeEmail(auth.currentUser.email);
-          const refDoc = db.collection(USED_REFS_COLLECTION).doc(`${selectedMethod}_${txRef}`);
-          const userDoc = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(email));
-          const reqDoc = db.collection(DEPOSITS_COLLECTION).doc();
-
-          await db.runTransaction(async (tx) => {
-            const refSnap = await tx.get(refDoc);
-            if (refSnap.exists) {
-              throw new Error('This Transaction Code has already been submitted or used.');
-            }
+          if (status === 'rejected') {
+            const targetEmail = normalizeEmail(wData.userEmail);
+            const amt = Number(wData.amount || 0);
+            const userDoc = db.collection(USERS_COLLECTION).doc(userDocIdFromEmail(targetEmail));
             const userSnap = await tx.get(userDoc);
-            if (!userSnap.exists) {
-              throw new Error('User profile not found in Firestore.');
+            if (userSnap.exists) {
+              const uData = userSnap.data();
+              const prevTx = Array.isArray(uData.transactions) ? uData.transactions : [];
+              const refundEntry = {
+                type: 'Withdraw Refund',
+                method: `${wData.walletType} (${wData.recipientNumber})`,
+                amount: amt,
+                status: 'Rejected',
+                at: new Date().toISOString()
+              };
+              tx.set(userDoc, {
+                balance: Number(uData.balance || 0) + amt,
+                transactions: [refundEntry, ...prevTx].slice(0, 25),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              }, { merge: true });
             }
+          }
 
-            tx.set(refDoc, {
-              method: selectedMethod,
-              txRef,
-              email,
-              amount: amt,
-              status: 'pending',
-              createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-
-            tx.set(reqDoc, {
-              email,
-              method: selectedMethod,
-              senderAccount: acc,
-              txRef,
-              amount: amt,
-              status: 'Pending',
-              createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-
-            const data = userSnap.data();
-            const prevTx = Array.isArray(data.transactions) ? data.transactions : [];
-            const pendingEntry = {
-              type: 'Deposit',
-              method: `${selectedMethod} (${txRef})`,
-              amount: amt,
-              status: 'Pending Verify',
-              at: new Date().toISOString()
-            };
-
-            tx.set(userDoc, {
-              transactions: [pendingEntry, ...prevTx].slice(0, 25),
-              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-          });
-
-          document.getElementById('walletTxRef').value = '';
-          showToast(`Deposit request (${txRef}) submitted. Balance credits after admin verification.`, 'info');
-        } else {
-          await mutateUserBalanceFirestore(
-            auth.currentUser.email,
-            (bal) => {
-              if (amt > bal) throw new Error('Insufficient balance!');
-              return bal - amt;
-            },
-            { type: 'Withdraw', method: selectedMethod, amount: amt, status: 'Pending', at: new Date().toISOString() }
-          );
-          showToast(`Withdrawal request of ${fmtNPR(amt)} submitted (${acc}).`);
-        }
+          tx.set(wDoc, {
+            status,
+            reviewedBy: ADMIN_EMAIL,
+            reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        });
+        showToast(`Withdrawal marked as ${status}!`, 'info');
       } catch (err) {
-        showToast(err.message || 'Transaction failed.', 'error');
-      } finally {
-        btn.disabled = false;
+        showToast(err.message || 'Could not update withdrawal.', 'error');
       }
     }
 
@@ -1159,7 +1022,7 @@ window.updateWithdrawStatus = async (id, status) => {
             : 'var(--accent-gold)';
         return `
           <tr>
-            <td style="font-weight:700;color:${tx.type === 'Withdraw' ? 'var(--accent-red)' : 'var(--accent-green)'};">${tx.type}</td>
+            <td style="font-weight:700;color:${tx.type.includes('Withdraw') ? 'var(--accent-red)' : 'var(--accent-green)'};">${tx.type}</td>
             <td>${tx.method}</td>
             <td>${fmtNPR(tx.amount)}</td>
             <td style="color:${statusColor};font-weight:600;">${tx.status}</td>
@@ -1185,10 +1048,8 @@ window.updateWithdrawStatus = async (id, status) => {
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
       });
-    }
-        </script>
-          <script>
-    /* ================= CAR RACING GAME ================= */
+            }
+          /* ================= CAR RACING GAME ================= */
     let selectedCar = 0;
     let racing = false;
 
@@ -1455,45 +1316,7 @@ window.updateWithdrawStatus = async (id, status) => {
         cashOut();
       }
     };
-import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
 
-const db = getFirestore();
-const auth = getAuth();
-
-document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const user = auth.currentUser;
-  const walletType = document.getElementById("walletType").value; // e.g. eSewa, Khalti, IME Pay, Bank
-  const recipientNumber = document.getElementById("recipientNumber").value.trim(); // जुन नम्बरमा पैसा पठाउने हो
-  const amount = Number(document.getElementById("amount").value);
-
-  if (!user) {
-    alert("कृपया पहिले लगइन गर्नुहोस्।");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "withdrawals"), {
-      uid: user.uid,
-      userEmail: user.email || "N/A",
-      userPhone: user.phoneNumber || recipientNumber,
-      walletType: walletType,
-      recipientNumber: recipientNumber,
-      amount: amount,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-
-    alert("तपाईंको विथड्रल रिक्वेस्ट सफलतापूर्वक पठाइयो।");
-    e.target.reset();
-  } catch (error) {
-    console.error("Withdraw error:", error);
-    alert("रिक्वेस्ट पठाउँदा समस्या आयो।");
-  }
-});
-                                                
     updateAdminUI();
   </script>
 </body>
